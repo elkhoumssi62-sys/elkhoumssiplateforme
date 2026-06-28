@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plateforme Pédagogique — Français · Cycle Secondaire Qualifiant · Maroc 2007</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@200;300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   DESIGN SYSTEM · Plateforme Pédagogique Officielle
+   Aesthetic : Academic · Institutional · Morocco 2007
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  /* Palette — ocre marocain, ardoise, ivoire */
+  --marron:    #3d1f0a;
+  --rouge:     #c0392b;
+  --ocre:      #c07830;
+  --ocre2:     #e8a040;
+  --vert:      #1a5c3a;
+  --vert2:     #27ae60;
+  --bleu:      #1a3a6c;
+  --bleu2:     #2980b9;
+  --ardoise:   #1e2433;
+  --ivoire:    #faf6ee;
+  --creme:     #f2ead8;
+  --gris:      #8a8070;
+  --bordure:   #d8c8a8;
+  --texte:     #1e1810;
+  --surface:   #ffffff;
+
+  /* Typographie */
+  --serif:   'Libre Baskerville', Georgia, serif;
+  --sans:    'Jost', system-ui, sans-serif;
+  --mono:    'Space Mono', monospace;
+
+  /* Spacing */
+  --r: 6px;
+  --shadow: 0 2px 16px rgba(61,31,10,.08);
+  --shadow-lg: 0 8px 40px rgba(61,31,10,.14);
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { font-size:15px; scroll-behavior:smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--ivoire);
+  color: var(--texte);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background: var(--creme); }
+::-webkit-scrollbar-thumb { background: var(--bordure); border-radius:3px; }
+
+/* ═══════════════════════════════════════════
+   TOPBAR
+   ═══════════════════════════════════════════ */
+.topbar {
+  position:fixed; top:0; left:0; right:0; height:52px;
+  background: var(--ardoise);
+  display:flex; align-items:center; gap:1rem; padding:0 1.5rem;
+  z-index:200; border-bottom:2px solid var(--ocre);
+}
+.menu-btn { background:none; border:none; color:var(--ocre2); font-size:1.2rem; cursor:pointer; }
+.topbar-brand {
+  font-family:var(--serif); font-size:.88rem; color:var(--ivoire);
+  letter-spacing:.04em; flex:1;
+}
+.topbar-brand span { color:var(--ocre2); font-style:italic; }
+.topbar-actions { display:flex; gap:.5rem; }
+.tb-btn {
+  background:transparent; border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.7); font-size:.78rem; font-family:var(--sans);
+  padding:.28rem .75rem; border-radius:var(--r); cursor:pointer; transition:all .2s;
+}
+.tb-btn:hover { border-color:var(--ocre2); color:var(--ocre2); }
+.tb-btn.active { background:var(--ocre); border-color:var(--ocre); color:#fff; }
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+   ═══════════════════════════════════════════ */
+.sidebar {
+  position:fixed; top:52px; left:0; width:270px; height:calc(100vh - 52px);
+  background:var(--ardoise); border-right:1px solid rgba(255,255,255,.06);
+  overflow-y:auto; z-index:150;
+  transform:translateX(-100%); transition:transform .3s ease;
+}
+.sidebar.open { transform:translateX(0); }
+.sb-close { position:sticky; top:0; display:flex; justify-content:flex-end; padding:.75rem 1rem; background:var(--ardoise); z-index:1; }
+.sb-close button { background:none; border:none; color:var(--gris); font-size:1rem; cursor:pointer; }
+
+.sb-section { padding:.6rem 1.2rem .2rem; font-family:var(--mono); font-size:.6rem; letter-spacing:.2em; color:var(--ocre); text-transform:uppercase; }
+.sb-link {
+  display:flex; align-items:center; gap:.6rem;
+  padding:.48rem 1.2rem; color:rgba(255,255,255,.55);
+  font-size:.84rem; cursor:pointer; transition:all .15s;
+  border-left:2px solid transparent;
+}
+.sb-link:hover { color:var(--ocre2); border-left-color:var(--ocre); background:rgba(192,120,48,.07); }
+.sb-link.active { color:var(--ocre2); border-left-color:var(--ocre); }
+.sb-link .ico { width:18px; text-align:center; font-size:.82rem; flex-shrink:0; }
+
+/* ═══════════════════════════════════════════
+   MAIN LAYOUT
+   ═══════════════════════════════════════════ */
+.main { margin-top:52px; min-height:calc(100vh - 52px); }
+
+/* ═══════════════════════════════════════════
+   PAGES
+   ═══════════════════════════════════════════ */
+.page { display:none; }
+.page.active { display:block; animation:pageIn .35s ease; }
+@keyframes pageIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+/* ═══════════════════════════════════════════
+   HOME · HERO
+   ═══════════════════════════════════════════ */
+.hero {
+  background: var(--ardoise);
+  padding:5rem 2rem 4rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(192,120,48,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 30%, rgba(26,60,108,.2) 0%, transparent 70%);
+}
+.hero::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--rouge), var(--ocre), var(--vert));
+}
+.hero-flag {
+  display:inline-flex; gap:3px; margin-bottom:2rem;
+  border-radius:3px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.3);
+}
+.flag-stripe { width:18px; height:28px; }
+.hero-eyebrow {
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.22em;
+  color:var(--ocre2); text-transform:uppercase; margin-bottom:.75rem;
+}
+.hero h1 {
+  font-family:var(--serif); font-size:clamp(1.8rem,4vw,3.2rem);
+  color:var(--ivoire); line-height:1.2; margin-bottom:.5rem;
+}
+.hero h1 em { color:var(--ocre2); font-style:italic; }
+.hero-sub {
+  font-size:1rem; color:rgba(250,246,238,.6);
+  margin-bottom:2rem; max-width:580px; margin-left:auto; margin-right:auto;
+  line-height:1.7;
+}
+.hero-badges { display:flex; gap:.6rem; flex-wrap:wrap; justify-content:center; }
+.hbadge {
+  font-family:var(--mono); font-size:.68rem; padding:.3rem .85rem;
+  border-radius:20px; letter-spacing:.06em;
+}
+.hbadge.red   { background:rgba(192,57,43,.25);  color:#f1948a; border:1px solid rgba(192,57,43,.35); }
+.hbadge.ocre  { background:rgba(192,120,48,.25); color:var(--ocre2); border:1px solid rgba(192,120,48,.35); }
+.hbadge.green { background:rgba(26,92,58,.25);   color:#76d99e; border:1px solid rgba(26,92,58,.35); }
+.hbadge.blue  { background:rgba(26,58,108,.25);  color:#7eb8e8; border:1px solid rgba(26,58,108,.35); }
+
+/* ═══════════════════════════════════════════
+   INNER CONTAINER
+   ═══════════════════════════════════════════ */
+.container { max-width:1000px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+
+/* ═══════════════════════════════════════════
+   SECTION HEADERS
+   ═══════════════════════════════════════════ */
+.sec-header { margin-bottom:2rem; }
+.sec-eyebrow { font-family:var(--mono); font-size:.65rem; letter-spacing:.2em; color:var(--gris); text-transform:uppercase; margin-bottom:.4rem; }
+.sec-title { font-family:var(--serif); font-size:clamp(1.3rem,2.5vw,1.9rem); color:var(--marron); line-height:1.25; }
+.sec-desc { font-size:.93rem; color:var(--gris); line-height:1.7; margin-top:.4rem; }
+.sec-rule { height:2px; background:linear-gradient(90deg,var(--ocre),transparent); margin:1rem 0 1.75rem; border:none; width:80px; }
+
+/* ═══════════════════════════════════════════
+   NAV CARDS (HOME)
+   ═══════════════════════════════════════════ */
+.nav-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.2rem; margin-bottom:3rem; }
+.nav-card {
+  background:var(--surface); border:1px solid var(--bordure);
+  border-radius:var(--r); padding:1.5rem; cursor:pointer;
+  transition:all .22s; position:relative; overflow:hidden;
+}
+.nav-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  transform:scaleX(0); transform-origin:left; transition:transform .22s;
+}
+.nav-card.c-rouge::before { background:var(--rouge); }
+.nav-card.c-ocre::before  { background:var(--ocre);  }
+.nav-card.c-vert::before  { background:var(--vert);  }
+.nav-card.c-bleu::before  { background:var(--bleu);  }
+.nav-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:transparent; }
+.nav-card:hover::before { transform:scaleX(1); }
+.nav-icon { font-size:1.8rem; margin-bottom:.75rem; }
+.nav-title { font-family:var(--serif); font-size:1rem; color:var(--marron); margin-bottom:.3rem; }
+.nav-sub { font-size:.82rem; color:var(--gris); line-height:1.55; }
+.nav-arrow { position:absolute; bottom:1rem; right:1rem; font-size:.85rem; color:var(--bordure); transition:all .2s; }
+.nav-card:hover .nav-arrow { color:var(--ocre); transform:translateX(3px); }
+
+/* ═══════════════════════════════════════════
+   INFO BOXES
+   ═══════════════════════════════════════════ */
+.info-row { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:2rem; }
+.info-box {
+  background:var(--surface); border:1px solid var(--bordure);
+  border-radius:var(--r); padding:1.5rem;
+}
+.info-box h3 { font-family:var(--serif); font-size:.95rem; color:var(--marron); margin-bottom:.75rem; display:flex; align-items:center; gap:.5rem; }
+.info-box p { font-size:.88rem; line-height:1.7; color:var(--texte); }
+.info-box ul { list-style:none; }
+.info-box ul li { font-size:.87rem; line-height:1.65; padding-left:1.2rem; position:relative; margin-bottom:.2rem; }
+.info-box ul li::before { content:'›'; position:absolute; left:0; color:var(--ocre); font-weight:bold; }
+
+/* ═══════════════════════════════════════════
+   STAT STRIP
+   ═══════════════════════════════════════════ */
+.stat-strip {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  background:var(--ardoise); border-radius:var(--r);
+  overflow:hidden; margin-bottom:3rem;
+}
+.stat-item { padding:1.2rem 1rem; text-align:center; border-right:1px solid rgba(255,255,255,.06); }
+.stat-item:last-child { border-right:none; }
+.stat-num { font-family:var(--serif); font-size:1.6rem; color:var(--ocre2); line-height:1; margin-bottom:.2rem; }
+.stat-lbl { font-size:.72rem; color:rgba(250,246,238,.5); letter-spacing:.08em; }
+
+/* ═══════════════════════════════════════════
+   COURS PAGE — TABS
+   ═══════════════════════════════════════════ */
+.cours-layout { display:grid; grid-template-columns:220px 1fr; gap:1.75rem; align-items:start; }
+.cours-nav-panel {
+  background:var(--surface); border:1px solid var(--bordure);
+  border-radius:var(--r); position:sticky; top:68px;
+}
+.cnp-header { padding:1rem 1.2rem; border-bottom:1px solid var(--bordure); }
+.cnp-header h3 { font-family:var(--serif); font-size:.9rem; color:var(--marron); }
+.cnp-item {
+  display:block; padding:.6rem 1.2rem;
+  font-size:.84rem; color:var(--gris); cursor:pointer;
+  border-left:2px solid transparent; transition:all .15s;
+}
+.cnp-item:hover { color:var(--marron); background:var(--creme); }
+.cnp-item.active { color:var(--ocre); border-left-color:var(--ocre); background:rgba(192,120,48,.06); font-weight:500; }
+.cnp-group { padding:.5rem 1.2rem .2rem; font-size:.65rem; letter-spacing:.15em; color:var(--bordure); text-transform:uppercase; font-family:var(--mono); }
+
+/* ═══════════════════════════════════════════
+   COURS CARD
+   ═══════════════════════════════════════════ */
+.cours-card {
+  background:var(--surface); border:1px solid var(--bordure);
+  border-radius:var(--r); overflow:hidden;
+  display:none;
+}
+.cours-card.active { display:block; animation:pageIn .3s ease; }
+.cc-header {
+  padding:1.75rem 2rem 1.25rem;
+  border-bottom:1px solid var(--bordure);
+  background: var(--creme);
+}
+.cc-eyebrow { font-family:var(--mono); font-size:.63rem; letter-spacing:.18em; color:var(--gris); margin-bottom:.4rem; }
+.cc-title { font-family:var(--serif); font-size:1.35rem; color:var(--marron); margin-bottom:.35rem; }
+.cc-meta { display:flex; gap:1rem; flex-wrap:wrap; }
+.cc-badge { font-size:.72rem; padding:.18rem .6rem; border-radius:20px; font-family:var(--mono); }
+.cc-body { padding:2rem; }
+
+/* Cours sections */
+.c-section { margin-bottom:2rem; }
+.c-section-title {
+  font-family:var(--sans); font-size:.75rem; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ocre); margin-bottom:.85rem;
+  padding-bottom:.5rem; border-bottom:1px solid var(--creme);
+  display:flex; align-items:center; gap:.5rem;
+}
+.c-text { font-size:.94rem; line-height:1.85; color:var(--texte); margin-bottom:.75rem; }
+.c-text strong { color:var(--marron); }
+.c-text em { color:var(--vert); }
+.c-list { list-style:none; margin-bottom:.75rem; }
+.c-list li {
+  font-size:.92rem; line-height:1.65; padding:.3rem 0 .3rem 1.4rem;
+  position:relative; border-bottom:1px solid var(--creme);
+}
+.c-list li::before { content:'◆'; position:absolute; left:0; color:var(--ocre); font-size:.55rem; top:.55rem; }
+.c-list li:last-child { border-bottom:none; }
+.c-list.num { list-style:none; counter-reset:item; }
+.c-list.num li::before { content:counter(item)'.'; counter-increment:item; color:var(--bleu); font-size:.78rem; font-family:var(--mono); font-weight:700; top:.42rem; }
+
+/* Example box */
+.ex-box {
+  background:var(--creme); border-left:3px solid var(--ocre);
+  border-radius:0 var(--r) var(--r) 0; padding:1rem 1.25rem;
+  margin:.75rem 0; font-family:var(--serif); font-style:italic;
+  font-size:.93rem; line-height:1.75; color:var(--marron);
+}
+.ex-box cite { display:block; margin-top:.4rem; font-style:normal; font-size:.75rem; color:var(--gris); font-family:var(--mono); }
+.ex-box.green { border-left-color:var(--vert); }
+.ex-box.blue  { border-left-color:var(--bleu); }
+.ex-box.red   { border-left-color:var(--rouge); }
+
+/* Rule box */
+.rule-box {
+  background:linear-gradient(135deg, rgba(192,120,48,.07), rgba(26,58,108,.05));
+  border:1px solid var(--bordure); border-radius:var(--r);
+  padding:1.25rem; margin:1rem 0;
+}
+.rule-box h4 { font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; color:var(--bleu); margin-bottom:.6rem; }
+.rule-box p { font-size:.9rem; line-height:1.7; }
+
+/* Table */
+.c-table { width:100%; border-collapse:collapse; margin:.75rem 0; font-size:.87rem; }
+.c-table th { background:var(--ardoise); color:var(--ocre2); padding:.6rem .85rem; text-align:left; font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; }
+.c-table td { padding:.55rem .85rem; border-bottom:1px solid var(--creme); vertical-align:top; }
+.c-table tr:hover td { background:var(--ivoire); }
+.c-table .tag { display:inline-block; background:rgba(192,120,48,.12); color:var(--ocre); border-radius:3px; padding:.1rem .4rem; font-size:.72rem; font-family:var(--mono); }
+
+/* Exercice block */
+.ex-block {
+  background:rgba(26,92,58,.05); border:1px solid rgba(26,92,58,.15);
+  border-radius:var(--r); padding:1.25rem; margin:1rem 0;
+}
+.ex-block-title { font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; color:var(--vert); margin-bottom:.75rem; display:flex; align-items:center; gap:.4rem; }
+.ex-q { font-size:.9rem; line-height:1.6; padding:.5rem 0; border-bottom:1px solid rgba(26,92,58,.1); }
+.ex-q:last-child { border-bottom:none; }
+.ex-q strong { color:var(--vert2); font-family:var(--mono); font-size:.78rem; margin-right:.4rem; }
+
+/* Competence chips */
+.comp-grid { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; }
+.comp-chip {
+  font-size:.78rem; padding:.25rem .75rem; border-radius:20px;
+  background:var(--creme); border:1px solid var(--bordure);
+  display:flex; align-items:center; gap:.35rem;
+}
+.comp-chip .dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+
+/* ═══════════════════════════════════════════
+   PROGRESSION PAGE
+   ═══════════════════════════════════════════ */
+.prog-tabs { display:flex; gap:.5rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+.prog-tab {
+  padding:.42rem 1.1rem; border-radius:20px; border:1px solid var(--bordure);
+  background:var(--surface); font-size:.83rem; cursor:pointer; transition:all .15s;
+  color:var(--gris);
+}
+.prog-tab:hover { border-color:var(--ocre); color:var(--ocre); }
+.prog-tab.active { background:var(--ardoise); color:var(--ocre2); border-color:var(--ardoise); }
+
+.prog-panel { display:none; }
+.prog-panel.active { display:block; animation:pageIn .25s ease; }
+
+/* Module card */
+.mod-card {
+  background:var(--surface); border:1px solid var(--bordure);
+  border-radius:var(--r); overflow:hidden; margin-bottom:1.2rem;
+}
+.mod-header {
+  display:flex; align-items:center; gap:1rem;
+  padding:1.1rem 1.5rem; cursor:pointer;
+  transition:background .15s;
+}
+.mod-header:hover { background:var(--creme); }
+.mod-num {
+  width:36px; height:36px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:.8rem; font-weight:700;
+  color:#fff;
+}
+.mod-info { flex:1; }
+.mod-title { font-family:var(--serif); font-size:1rem; color:var(--marron); margin-bottom:.15rem; }
+.mod-sub { font-size:.8rem; color:var(--gris); }
+.mod-toggle { font-size:.85rem; color:var(--bordure); transition:all .2s; }
+.mod-header:hover .mod-toggle { color:var(--ocre); }
+
+.mod-body { display:none; border-top:1px solid var(--creme); }
+.mod-body.open { display:block; }
+
+/* Séquence row */
+.seq-row {
+  display:grid; grid-template-columns:60px 1fr repeat(4,90px);
+  align-items:center; gap:.75rem;
+  padding:.85rem 1.5rem; border-bottom:1px solid var(--creme);
+  font-size:.84rem; transition:background .12s;
+}
+.seq-row:last-child { border-bottom:none; }
+.seq-row:hover { background:var(--ivoire); }
+.seq-num-badge { font-family:var(--mono); font-size:.72rem; color:var(--gris); }
+.seq-title-col { color:var(--texte); line-height:1.4; }
+.seq-act-btn {
+  text-align:center; font-size:.72rem; padding:.22rem .5rem;
+  border-radius:4px; cursor:pointer; transition:all .15s;
+  border:1px solid transparent; line-height:1.3;
+}
+.seq-act-btn.lecture { background:rgba(26,58,108,.08); color:var(--bleu); border-color:rgba(26,58,108,.15); }
+.seq-act-btn.lecture:hover { background:var(--bleu); color:#fff; }
+.seq-act-btn.langue  { background:rgba(192,120,48,.08); color:var(--ocre); border-color:rgba(192,120,48,.15); }
+.seq-act-btn.langue:hover  { background:var(--ocre); color:#fff; }
+.seq-act-btn.oral    { background:rgba(26,92,58,.08); color:var(--vert); border-color:rgba(26,92,58,.15); }
+.seq-act-btn.oral:hover    { background:var(--vert); color:#fff; }
+.seq-act-btn.ecrit   { background:rgba(192,57,43,.08); color:var(--rouge); border-color:rgba(192,57,43,.15); }
+.seq-act-btn.ecrit:hover   { background:var(--rouge); color:#fff; }
+
+/* ═══════════════════════════════════════════
+   EVALUATION PAGE
+   ═══════════════════════════════════════════ */
+.eval-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:2rem; }
+.eval-card {
+  background:var(--surface); border:1px solid var(--bordure);
+  border-radius:var(--r); padding:1.5rem;
+}
+.eval-card h3 { font-family:var(--serif); font-size:.95rem; color:var(--marron); margin-bottom:.75rem; display:flex; align-items:center; gap:.4rem; }
+.eval-type-list { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.75rem; }
+.eval-type-tag {
+  font-size:.73rem; padding:.22rem .65rem; border-radius:4px;
+  background:var(--creme); border:1px solid var(--bordure); color:var(--gris);
+}
+
+/* Canevas box */
+.canevas {
+  background:var(--ardoise); color:var(--ivoire);
+  border-radius:var(--r); padding:1.75rem; margin:1.5rem 0;
+}
+.canevas h3 { font-family:var(--serif); font-size:1rem; color:var(--ocre2); margin-bottom:1rem; }
+.canevas-row { display:flex; gap:1rem; margin-bottom:.75rem; align-items:flex-start; }
+.canevas-num { font-family:var(--mono); font-size:.7rem; color:var(--ocre); flex-shrink:0; width:24px; margin-top:.15rem; }
+.canevas-text { font-size:.88rem; line-height:1.6; color:rgba(250,246,238,.8); }
+
+/* ═══════════════════════════════════════════
+   FICHES PAGE (Activités)
+   ═══════════════════════════════════════════ */
+.fiches-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.2rem; }
+.fiche-card {
+  background:var(--surface); border:1px solid var(--bordure);
+  border-radius:var(--r); padding:1.5rem; cursor:pointer;
+  transition:all .22s; border-top:3px solid var(--bordure);
+}
+.fiche-card.lecture { border-top-color:var(--bleu); }
+.fiche-card.langue  { border-top-color:var(--ocre); }
+.fiche-card.oral    { border-top-color:var(--vert); }
+.fiche-card.ecrit   { border-top-color:var(--rouge); }
+.fiche-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+.fiche-icon { font-size:1.5rem; margin-bottom:.65rem; }
+.fiche-title { font-family:var(--serif); font-size:.92rem; color:var(--marron); margin-bottom:.3rem; }
+.fiche-desc { font-size:.8rem; color:var(--gris); line-height:1.55; }
+.fiche-tags { display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.75rem; }
+.fiche-tag { font-size:.68rem; padding:.15rem .5rem; border-radius:3px; font-family:var(--mono); }
+
+/* Modal */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(30,24,16,.65);
+  backdrop-filter:blur(4px); z-index:500;
+  display:none; align-items:center; justify-content:center; padding:1rem;
+}
+.modal-overlay.open { display:flex; animation:fadeIn .2s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal {
+  background:var(--surface); border-radius:var(--r);
+  max-width:680px; width:100%; max-height:90vh;
+  overflow-y:auto; box-shadow:var(--shadow-lg);
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+.modal-header {
+  padding:1.5rem 1.75rem 1rem;
+  border-bottom:1px solid var(--creme);
+  position:sticky; top:0; background:var(--surface); z-index:1;
+  display:flex; align-items:flex-start; justify-content:space-between; gap:1rem;
+}
+.modal-title { font-family:var(--serif); font-size:1.1rem; color:var(--marron); }
+.modal-close { background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--gris); flex-shrink:0; margin-top:.1rem; }
+.modal-body { padding:1.5rem 1.75rem; }
+
+/* ═══════════════════════════════════════════
+   PROFIL PAGE
+   ═══════════════════════════════════════════ */
+.profil-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.2rem; }
+.profil-domain {
+  background:var(--surface); border:1px solid var(--bordure);
+  border-radius:var(--r); padding:1.5rem;
+}
+.profil-domain h3 { font-family:var(--serif); font-size:.95rem; color:var(--marron); margin-bottom:.85rem; display:flex; align-items:center; gap:.4rem; }
+.profil-competence {
+  display:flex; align-items:flex-start; gap:.5rem;
+  padding:.4rem 0; border-bottom:1px solid var(--creme); font-size:.84rem;
+}
+.profil-competence:last-child { border-bottom:none; }
+.check { width:16px; height:16px; border-radius:50%; flex-shrink:0; margin-top:.1rem; }
+
+/* ═══════════════════════════════════════════
+   HORAIRES PAGE
+   ═══════════════════════════════════════════ */
+.horaire-table { width:100%; border-collapse:collapse; }
+.horaire-table th { background:var(--ardoise); color:var(--ocre2); padding:.7rem 1rem; font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-align:left; }
+.horaire-table td { padding:.6rem 1rem; border-bottom:1px solid var(--creme); font-size:.87rem; vertical-align:middle; }
+.horaire-table tr:hover td { background:var(--ivoire); }
+.horaire-table .filiere { font-weight:600; color:var(--marron); }
+.horaire-table .opt { font-size:.78rem; color:var(--gris); }
+.h-badge { display:inline-block; background:var(--creme); border:1px solid var(--bordure); border-radius:4px; padding:.15rem .5rem; font-family:var(--mono); font-size:.75rem; color:var(--marron); }
+.h-badge.h4 { background:rgba(192,120,48,.1); border-color:rgba(192,120,48,.25); color:var(--ocre); }
+.h-badge.h5 { background:rgba(26,92,58,.1); border-color:rgba(26,92,58,.25); color:var(--vert); }
+.h-badge.h2 { background:rgba(192,57,43,.08); border-color:rgba(192,57,43,.2); color:var(--rouge); }
+
+/* ═══════════════════════════════════════════
+   PRINT
+   ═══════════════════════════════════════════ */
+@media print {
+  .topbar,.sidebar,.prog-tabs,.tb-btn,.menu-btn { display:none!important; }
+  body { background:#fff; }
+  .main { margin:0; }
+  .cours-layout { grid-template-columns:1fr; }
+  .cours-nav-panel { display:none; }
+  .cours-card { display:block!important; border:none; }
+  .cc-header { background:var(--creme)!important; }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width:768px) {
+  .cours-layout { grid-template-columns:1fr; }
+  .cours-nav-panel { display:none; }
+  .info-row { grid-template-columns:1fr; }
+  .eval-grid { grid-template-columns:1fr; }
+  .profil-grid { grid-template-columns:1fr; }
+  .stat-strip { grid-template-columns:1fr 1fr; }
+  .seq-row { grid-template-columns:1fr; }
+  .seq-row .seq-num-badge { display:none; }
+  .seq-row .seq-act-btn { display:inline-flex; }
+}
+
+/* ── SCROLL TO TOP ── */
+#back-top {
+  position:fixed; bottom:1.5rem; right:1.5rem; width:40px; height:40px;
+  background:var(--ardoise); color:var(--ocre2); border:none; border-radius:50%;
+  font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow-lg); opacity:0; transition:all .3s; z-index:100;
+}
+#back-top.show { opacity:1; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <button class="menu-btn" id="menu-btn">☰</button>
+  <div class="topbar-brand">Plateforme <span>Français</span> · Cycle Secondaire Qualifiant</div>
+  <div class="topbar-actions">
+    <button class="tb-btn active" onclick="nav('home')">Accueil</button>
+    <button class="tb-btn" onclick="nav('cours')">Cours</button>
+    <button class="tb-btn" onclick="nav('progression')">Programmes</button>
+    <button class="tb-btn" onclick="nav('fiches')">Activités</button>
+    <button class="tb-btn" onclick="nav('evaluation')">Évaluation</button>
+    <button class="tb-btn" onclick="nav('profil')">Profil de sortie</button>
+    <button class="tb-btn" onclick="nav('horaires')">Horaires</button>
+    <button class="tb-btn" onclick="window.print()">🖨</button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-close"><button onclick="closeSidebar()">✕ Fermer</button></div>
+  <div id="sb-content"></div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ══ HOME ══════════════════════════════════════ -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div style="position:relative;z-index:1;">
+        <div class="hero-flag">
+          <div class="flag-stripe" style="background:#c0392b;"></div>
+          <div class="flag-stripe" style="background:#006233;"></div>
+          <div class="flag-stripe" style="background:#c0392b;"></div>
+        </div>
+        <div class="hero-eyebrow">Royaume du Maroc · Ministère de l'Éducation Nationale · Novembre 2007</div>
+        <h1>Orientations Pédagogiques<br>& Programmes · <em>Français</em></h1>
+        <p class="hero-sub">Plateforme académique complète fondée sur les Orientations Pédagogiques officielles pour l'enseignement du français au Cycle Secondaire Qualifiant — approche par compétences, projet pédagogique, démarche séquentielle.</p>
+        <div class="hero-badges">
+          <span class="hbadge red">🏫 Tronc Commun</span>
+          <span class="hbadge ocre">📘 1ère Bac</span>
+          <span class="hbadge green">📗 2ème Bac</span>
+          <span class="hbadge blue">⚖️ Approche par Compétences</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stat-strip">
+        <div class="stat-item"><div class="stat-num">4</div><div class="stat-lbl">Champs d'apprentissage</div></div>
+        <div class="stat-item"><div class="stat-num">11</div><div class="stat-lbl">Œuvres au programme</div></div>
+        <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Années de cycle</div></div>
+        <div class="stat-item"><div class="stat-num">20+</div><div class="stat-lbl">Cours de langue</div></div>
+      </div>
+
+      <div class="sec-header">
+        <div class="sec-eyebrow">Navigation principale</div>
+        <div class="sec-title">Parcourir la plateforme</div>
+        <hr class="sec-rule">
+      </div>
+
+      <div class="nav-grid">
+        <div class="nav-card c-ocre" onclick="nav('cours')">
+          <div class="nav-icon">📚</div>
+          <div class="nav-title">Cours de Langue</div>
+          <div class="nav-sub">20 fiches didactiques détaillées — grammaire, stylistique, lexique, discours</div>
+          <div class="nav-arrow">→</div>
+        </div>
+        <div class="nav-card c-bleu" onclick="nav('progression')">
+          <div class="nav-icon">🗂</div>
+          <div class="nav-title">Programmes & Progressions</div>
+          <div class="nav-sub">Tronc commun, 1ère Bac, 2ème Bac — modules, séquences, compétences</div>
+          <div class="nav-arrow">→</div>
+        </div>
+        <div class="nav-card c-vert" onclick="nav('fiches')">
+          <div class="nav-icon">🗃</div>
+          <div class="nav-title">Fiches d'Activités</div>
+          <div class="nav-sub">Lecture, Langue, Oral & Travaux Encadrés, Production Écrite</div>
+          <div class="nav-arrow">→</div>
+        </div>
+        <div class="nav-card c-rouge" onclick="nav('evaluation')">
+          <div class="nav-icon">📊</div>
+          <div class="nav-title">Évaluation</div>
+          <div class="nav-sub">Supports, canevas normalisés, évaluation formative et sommative</div>
+          <div class="nav-arrow">→</div>
+        </div>
+        <div class="nav-card c-ocre" onclick="nav('profil')">
+          <div class="nav-icon">🎯</div>
+          <div class="nav-title">Profil de sortie</div>
+          <div class="nav-sub">Compétences attendues en Oral, Écrit et Autonomie à l'issue du cycle</div>
+          <div class="nav-arrow">→</div>
+        </div>
+        <div class="nav-card c-bleu" onclick="nav('horaires')">
+          <div class="nav-icon">🕐</div>
+          <div class="nav-title">Horaires officiels</div>
+          <div class="nav-sub">Volume horaire par filière et option — toutes les filières du Bac</div>
+          <div class="nav-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-box">
+          <h3>📋 Philosophie du projet pédagogique</h3>
+          <p>Le projet pédagogique place l'apprenant au centre de l'action pédagogique. Il repose sur une démarche collective, la résolution de problèmes et le réinvestissement des acquis. L'enseignant planifie, anime, évalue et régule.</p>
+          <ul style="margin-top:.75rem">
+            <li>Démarche collective plutôt qu'individuelle</li>
+            <li>Situation d'apprentissage et résolution de problème</li>
+            <li>Complémentarité apprentissage linguistique / social</li>
+            <li>Évaluation et suivi de chaque étape</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>⚖️ Approche par compétences</h3>
+          <p>Selon P. Perrenoud, la compétence est «une capacité d'agir efficacement dans un type défini de situations». L'élève construit ses compétences en mobilisant :</p>
+          <ul style="margin-top:.75rem">
+            <li><strong>Ressources internes :</strong> connaissances, savoir-faire, qualités personnelles</li>
+            <li><strong>Ressources externes :</strong> environnement, supports documentaires</li>
+            <li>Compétence évolutive et spécifique à chaque élève</li>
+            <li>Savoir mobiliser en temps voulu face à une situation-problème</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ COURS ══════════════════════════════════════ -->
+  <div class="page" id="page-cours">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-eyebrow">Langue française</div>
+        <div class="sec-title">Cours de Langue Didactiques</div>
+        <div class="sec-desc">20 fiches académiques fondées sur les programmes officiels — grammaire de la phrase, grammaire du texte, stylistique, lexique, discours</div>
+        <hr class="sec-rule">
+      </div>
+      <div class="cours-layout">
+        <div class="cours-nav-panel">
+          <div class="cnp-header"><h3>📚 Fiches de cours</h3></div>
+          <div id="cours-nav"></div>
+        </div>
+        <div id="cours-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PROGRESSION ═══════════════════════════════ -->
+  <div class="page" id="page-progression">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-eyebrow">Programmes officiels 2007</div>
+        <div class="sec-title">Progressions & Modules</div>
+        <div class="sec-desc">Organisation des modules, séquences et activités par niveau — Tronc Commun, 1ère Bac, 2ème Bac</div>
+        <hr class="sec-rule">
+      </div>
+      <div class="prog-tabs" id="prog-tabs"></div>
+      <div id="prog-panels"></div>
+    </div>
+  </div>
+
+  <!-- ══ FICHES ACTIVITÉS ═══════════════════════════ -->
+  <div class="page" id="page-fiches">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-eyebrow">Champs d'apprentissage</div>
+        <div class="sec-title">Fiches d'Activités Pédagogiques</div>
+        <div class="sec-desc">Les quatre champs d'enseignement/apprentissage selon les orientations 2007 : Lecture, Langue, Oral & TE, Production Écrite</div>
+        <hr class="sec-rule">
+      </div>
+      <div class="fiches-grid" id="fiches-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══ ÉVALUATION ════════════════════════════════ -->
+  <div class="page" id="page-evaluation">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-eyebrow">Évaluation officielle</div>
+        <div class="sec-title">Dispositif d'Évaluation</div>
+        <div class="sec-desc">Fonctions, supports, canevas normalisé de l'épreuve — conforme aux orientations pédagogiques 2007</div>
+        <hr class="sec-rule">
+      </div>
+      <div id="eval-content"></div>
+    </div>
+  </div>
+
+  <!-- ══ PROFIL ════════════════════════════════ -->
+  <div class="page" id="page-profil">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-eyebrow">À l'issue du cycle secondaire qualifiant</div>
+        <div class="sec-title">Profil de Sortie de l'Apprenant</div>
+        <div class="sec-desc">Compétences communicatives attendues en réception et production de l'oral et de l'écrit, ainsi qu'en travail autonome</div>
+        <hr class="sec-rule">
+      </div>
+      <div id="profil-content"></div>
+    </div>
+  </div>
+
+  <!-- ══ HORAIRES ════════════════════════════════ -->
+  <div class="page" id="page-horaires">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-eyebrow">Organisation pédagogique officielle</div>
+        <div class="sec-title">Horaires Hebdomadaires</div>
+        <div class="sec-desc">Volume horaire par filière et par option pour toutes les années du cycle secondaire qualifiant</div>
+        <hr class="sec-rule">
+      </div>
+      <div id="horaires-content"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// DATA — COURS DE LANGUE (20 fiches)
+// ════════════════════════════════════════════════════════════
+const COURS = [
+  // ── GRAMMAIRE DE LA PHRASE ────────────────────────────────
+  {
+    id:'gp1', group:'Grammaire de la Phrase',
+    eyebrow:'Grammaire · Syntaxe de base',
+    title:'Les Types et les Formes de Phrases',
+    badges:[{c:'rgba(26,58,108,.12)',tc:'#1a3a6c',t:'Tronc Commun'},{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Définition et Classification</div>
+        <p class="c-text">Une phrase est un énoncé autonome organisé autour d'un verbe conjugué. Elle se distingue par son <strong>type</strong> (ce qu'elle exprime) et sa <strong>forme</strong> (la manière dont elle est construite).</p>
+        <table class="c-table">
+          <thead><tr><th>Type</th><th>Fonction</th><th>Ponctuation</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">Déclarative</span></td><td>Affirmer, informer</td><td>. ou !</td><td><em>La peine de mort est injuste.</em></td></tr>
+            <tr><td><span class="tag">Interrogative</span></td><td>Questionner</td><td>?</td><td><em>Qu'avez-vous à dire pour votre défense ?</em></td></tr>
+            <tr><td><span class="tag">Exclamative</span></td><td>Exprimer une émotion</td><td>!</td><td><em>Condamné à mort !</em></td></tr>
+            <tr><td><span class="tag">Injonctive</span></td><td>Ordonner, conseiller</td><td>! ou .</td><td><em>Instruisez le peuple !</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Formes de la phrase</div>
+        <ul class="c-list">
+          <li><strong>Affirmative / Négative :</strong> <em>Elle obéit.</em> → <em>Elle n'obéit pas.</em></li>
+          <li><strong>Active / Passive :</strong> <em>La société condamne l'homme.</em> → <em>L'homme est condamné par la société.</em></li>
+          <li><strong>Personnelle / Impersonnelle :</strong> <em>Il pleut. / Il est nécessaire que…</em></li>
+          <li><strong>Nominale :</strong> Sans verbe conjugué. <em>«Condamné à mort !»</em> (Hugo)</li>
+        </ul>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 La négation et ses nuances</div>
+        <p class="c-text">Les adverbes de négation modifient le sens de la phrase de façon précise :</p>
+        <div class="ex-box green"><strong>ne…pas</strong> → négation totale : <em>«Je ne veux pas mourir.»</em> (Ismène, Antigone)<br><strong>ne…plus</strong> → cessation : <em>«Il ne voyageait plus.»</em><br><strong>ne…jamais</strong> → négation permanente<br><strong>ne…que</strong> → restriction (≠ négation) : <em>«Je n'ai qu'une heure.»</em></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES D'APPLICATION</div>
+        <div class="ex-q"><strong>1.</strong> Identifiez le type et la forme de chaque phrase : «Ne me touche pas ! / La société nous condamne. / Quand sera-t-il libéré ? / Ah, pauvre humanité !»</div>
+        <div class="ex-q"><strong>2.</strong> Transformez à la voix passive : «La société fabrique ses propres criminels.»</div>
+        <div class="ex-q"><strong>3.</strong> Repérez toutes les négations dans l'incipit du Dernier Jour et classez-les par type.</div>
+        <div class="ex-q"><strong>4.</strong> Réécrivez ce passage en variant les types de phrases : «Il obéit. Il se tut. Il attendit.»</div>
+      </div>`
+  },
+  {
+    id:'gp2', group:'Grammaire de la Phrase',
+    eyebrow:'Grammaire · Syntaxe avancée',
+    title:'La Phrase Complexe — Coordination et Subordination',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 De la phrase simple à la phrase complexe</div>
+        <p class="c-text">La phrase complexe associe plusieurs propositions. Elle permet d'exprimer des relations logiques entre les idées : cause, conséquence, opposition, condition, but…</p>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 La Coordination</div>
+        <p class="c-text">Les propositions indépendantes coordonnées sont reliées par une conjonction de coordination :</p>
+        <table class="c-table">
+          <thead><tr><th>Conjonction</th><th>Valeur</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>mais</td><td>Opposition</td><td><em>Il est pauvre, <strong>mais</strong> il est digne.</em></td></tr>
+            <tr><td>ou</td><td>Alternative</td><td><em>Obéir <strong>ou</strong> mourir.</em></td></tr>
+            <tr><td>et</td><td>Addition</td><td><em>Il souffre <strong>et</strong> il se tait.</em></td></tr>
+            <tr><td>or</td><td>Transition logique</td><td><em><strong>Or</strong>, la loi est injuste.</em></td></tr>
+            <tr><td>ni</td><td>Double négation</td><td><em><strong>Ni</strong> grâce <strong>ni</strong> pitié.</em></td></tr>
+            <tr><td>car</td><td>Cause</td><td><em>Il est condamné, <strong>car</strong> la société l'a abandonné.</em></td></tr>
+            <tr><td>donc</td><td>Conséquence</td><td><em>Il a souffert, <strong>donc</strong> il a réagi.</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Les Subordonnées circonstancielles</div>
+        <ul class="c-list">
+          <li><strong>Cause :</strong> parce que, puisque, étant donné que, vu que + <em>indicatif</em></li>
+          <li><strong>Conséquence :</strong> de sorte que, si bien que, au point que + <em>indicatif</em></li>
+          <li><strong>Opposition/Concession :</strong> bien que, quoique, même si, encore que + <em>subjonctif</em></li>
+          <li><strong>Condition :</strong> si, à condition que, pourvu que, à moins que</li>
+          <li><strong>But :</strong> pour que, afin que, de crainte que + <em>subjonctif</em></li>
+          <li><strong>Temps :</strong> quand, lorsque, dès que, avant que, après que, pendant que</li>
+        </ul>
+        <div class="ex-box blue"><em>«Bien qu'il soit condamné (concession), il garde sa dignité (principale), parce que la dignité ne se condamne pas (cause).»</em></div>
+      </div>
+      <div class="rule-box">
+        <h4>⚠️ RÈGLE — Indicatif vs Subjonctif</h4>
+        <p><strong>Indicatif</strong> après : parce que, puisque, quand, lorsque, après que, de sorte que<br><strong>Subjonctif</strong> après : bien que, quoique, pour que, afin que, avant que, à condition que, pourvu que</p>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES D'APPLICATION</div>
+        <div class="ex-q"><strong>1.</strong> Identifiez et classez les subordonnées dans cet extrait de la Préface de 1832 : «Bien que la loi ait dit, la conscience dit autre chose, car la conscience représente la loi éternelle.»</div>
+        <div class="ex-q"><strong>2.</strong> Reliez ces phrases par la conjonction appropriée en indiquant la valeur exprimée : «Il souffre. Il ne se plaint pas. / La peine de mort existe. La criminalité n'a pas diminué.»</div>
+        <div class="ex-q"><strong>3.</strong> Mettez au mode correct les verbes : «Pour que le peuple (comprendre), il faut que la société (instruire) ses enfants.»</div>
+        <div class="ex-q"><strong>4.</strong> Rédigez un paragraphe de 6 lignes en utilisant 4 types de subordonnées différentes sur le thème de la justice sociale.</div>
+      </div>`
+  },
+  {
+    id:'gp3', group:'Grammaire de la Phrase',
+    eyebrow:'Grammaire · Temps verbaux',
+    title:'Les Temps du Récit — Passé Simple, Imparfait, Plus-que-parfait',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Tronc Commun'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'1ère Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Opposition aspectuelle fondamentale</div>
+        <p class="c-text">Dans le récit au passé, les temps ne s'opposent pas par leur situation dans le temps mais par l'aspect de l'action (achevée ou en cours) :</p>
+        <table class="c-table">
+          <thead><tr><th>Temps</th><th>Aspect</th><th>Usage principal</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">Passé simple</span></td><td>Accompli, ponctuel</td><td>Premier plan du récit — actions qui font avancer l'histoire</td></tr>
+            <tr><td><span class="tag">Imparfait</span></td><td>Inaccompli, duratif</td><td>Arrière-plan — descriptions, états, habitudes, actions simultanées</td></tr>
+            <tr><td><span class="tag">Plus-que-parfait</span></td><td>Antérieur au récit</td><td>Retour en arrière (analepse) — actions antérieures aux faits racontés</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Le passé simple — formation et valeurs</div>
+        <p class="c-text">Le passé simple (PS) exprime des actions <strong>ponctuelles, délimitées et achevées</strong> au premier plan du récit. Les actions au PS font avancer la chronologie.</p>
+        <div class="ex-box"><em>«Il <strong>entra</strong>, <strong>regarda</strong> autour de lui, <strong>posa</strong> la liste sur la table et <strong>attendit</strong>.»</em> → 4 actions successives = 4 PS<cite>— Adaptation Claude Gueux, Hugo</cite></div>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 L'imparfait — valeurs multiples</div>
+        <ul class="c-list">
+          <li><strong>Description :</strong> <em>«Les murs étaient épais, froids et humides.»</em></li>
+          <li><strong>Habitude :</strong> <em>«Chaque mercredi, il allait au souk à dos d'âne.»</em></li>
+          <li><strong>Durée :</strong> <em>«Il souffrait depuis cinq semaines.»</em></li>
+          <li><strong>Simultanéité :</strong> <em>«Pendant qu'il dormait (IMP), les jurés délibéraient (IMP).»</em></li>
+          <li><strong>Imparfait pittoresque :</strong> Valeur du PS mais avec effet de ralentissement dramatique</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES D'APPLICATION</div>
+        <div class="ex-q"><strong>1.</strong> Mettez au temps du récit approprié : «Claude (entrer) dans l'atelier quand M. D. (faire signe) aux gardes. Albin (travailler) à côté.»</div>
+        <div class="ex-q"><strong>2.</strong> Expliquez la valeur de chaque verbe souligné dans le passage du cachot (ch. X du Dernier Jour).</div>
+        <div class="ex-q"><strong>3.</strong> Transformez ce texte au présent de narration et analysez le changement d'effet produit.</div>
+        <div class="ex-q"><strong>4.</strong> Rédigez un récit de 10 lignes sur la découverte de Bicêtre en variant passé simple et imparfait.</div>
+      </div>`
+  },
+  {
+    id:'gp4', group:'Grammaire de la Phrase',
+    eyebrow:'Grammaire · Voix',
+    title:'La Voix Passive — Formation, Emplois et Effets',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Formation de la voix passive</div>
+        <div class="rule-box"><h4>STRUCTURE</h4><p><strong>Être (conjugué au temps du verbe actif) + participe passé (accordé avec le sujet)</strong><br><br>Actif : «La société condamne Claude.» → Passif : «Claude <em>est condamné</em> par la société.»<br>Actif (IMP) : «On enchaînait les forçats.» → Passif : «Les forçats <em>étaient enchaînés</em>.»</p></div>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Emplois et effets rhétoriques</div>
+        <ul class="c-list">
+          <li><strong>Valoriser le patient :</strong> «L'homme est broyé par la machine sociale.» → l'homme au premier plan</li>
+          <li><strong>Effacer le responsable :</strong> «Des erreurs ont été commises.» → agent absent : procédé d'esquive</li>
+          <li><strong>Généraliser :</strong> «La peine de mort est pratiquée dans 50 pays.» → vérité objective</li>
+          <li><strong>Critique sociale :</strong> Hugo utilise le passif pour montrer que le condamné est subi, agi</li>
+        </ul>
+        <div class="ex-box red"><em>«Claude Gueux <strong>fut condamné</strong> à mort. Il <strong>fut exécuté</strong> le lendemain.»</em> → passif : Claude est toujours patient, jamais acteur de son destin<cite>— Claude Gueux, V. Hugo</cite></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Transformez à la voix active avec un agent explicite : «Des hommes furent enchaînés. La sentence fut lue. Les portes furent fermées.»</div>
+        <div class="ex-q"><strong>2.</strong> Pourquoi Hugo écrit-il : «Il fut condamné» plutôt que «Le tribunal le condamna» ? Analysez l'effet rhétorique.</div>
+        <div class="ex-q"><strong>3.</strong> Repérez 5 passifs dans un extrait de Claude Gueux et analysez pourquoi l'agent est absent dans chaque cas.</div>
+      </div>`
+  },
+  {
+    id:'gp5', group:'Grammaire de la Phrase',
+    eyebrow:'Grammaire · Mode',
+    title:'Le Subjonctif — Formes et Emplois',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Le subjonctif — mode du doute et de la volonté</div>
+        <p class="c-text">Le subjonctif exprime ce qui est envisagé, désiré, craint, ou douteux — par opposition à l'indicatif (certitude, réalité) et au conditionnel (hypothèse).</p>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Formation du subjonctif présent</div>
+        <div class="rule-box"><h4>RÈGLE</h4><p>Radical de la 3ème personne du pluriel (présent indicatif) + terminaisons : <strong>-e, -es, -e, -ions, -iez, -ent</strong><br><br>ils prennent → que je <em>prenne</em>, que nous <em>prenions</em><br>ils finissent → que je <em>finisse</em><br><br>⚠️ Verbes irréguliers : être → <em>soit</em> / avoir → <em>ait</em> / aller → <em>aille</em> / faire → <em>fasse</em></p></div>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Emplois principaux</div>
+        <table class="c-table">
+          <thead><tr><th>Contexte</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>Verbe de volonté</td><td><em>«Je veux qu'il <strong>vive</strong>.»</em></td></tr>
+            <tr><td>Verbe de sentiment</td><td><em>«Je crains qu'il ne <strong>soit</strong> trop tard.»</em></td></tr>
+            <tr><td>Verbe de doute</td><td><em>«Je doute qu'elle <strong>comprenne</strong>.»</em></td></tr>
+            <tr><td>Impersonnel (nécessité)</td><td><em>«Il faut que le peuple <strong>soit</strong> instruit.»</em></td></tr>
+            <tr><td>Concession (bien que…)</td><td><em>«Bien qu'il <strong>soit</strong> coupable…»</em></td></tr>
+            <tr><td>But (pour que…)</td><td><em>«Pour que vous <strong>compreniez</strong>…»</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Conjuguez au subjonctif : «Il faut que vous (comprendre). Bien que nous (être) condamnés, nous (rester) dignes. Pour que la société (changer), il faut que chacun (agir).»</div>
+        <div class="ex-q"><strong>2.</strong> Indicatif ou subjonctif ? «Je sais que tu (avoir) raison. / Je veux que tu (avoir) raison. / Il est certain qu'elle (venir). / Je doute qu'elle (venir).»</div>
+        <div class="ex-q"><strong>3.</strong> Relevez tous les subjonctifs dans la Préface de 1832 et classez-les selon leur emploi.</div>
+      </div>`
+  },
+
+  // ── GRAMMAIRE DU TEXTE ───────────────────────────────────
+  {
+    id:'gt1', group:'Grammaire du Texte',
+    eyebrow:'Grammaire textuelle · Cohérence',
+    title:'Les Connecteurs Logiques et Chronologiques',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Tronc Commun'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'Toutes filières'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Rôle des connecteurs</div>
+        <p class="c-text">Les connecteurs organisent le texte et expriment les relations logiques entre les idées. Ils assurent la <strong>cohésion textuelle</strong> et guident le lecteur dans la progression du discours.</p>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Connecteurs logiques</div>
+        <table class="c-table">
+          <thead><tr><th>Relation</th><th>Connecteurs</th></tr></thead>
+          <tbody>
+            <tr><td>Addition</td><td>de plus, en outre, par ailleurs, également, qui plus est, de surcroît</td></tr>
+            <tr><td>Opposition</td><td>mais, cependant, néanmoins, pourtant, or, en revanche, toutefois</td></tr>
+            <tr><td>Cause</td><td>car, parce que, puisque, étant donné que, en effet, vu que</td></tr>
+            <tr><td>Conséquence</td><td>donc, ainsi, c'est pourquoi, par conséquent, de ce fait, aussi</td></tr>
+            <tr><td>Concession</td><td>certes, il est vrai que, bien que (+ subj), même si, tout en</td></tr>
+            <tr><td>Illustration</td><td>par exemple, ainsi, c'est le cas de, notamment, en particulier</td></tr>
+            <tr><td>Restriction</td><td>sauf, excepté, hormis, à moins que, à condition que</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Connecteurs chronologiques</div>
+        <ul class="c-list">
+          <li><strong>Antériorité :</strong> avant que, auparavant, jadis, la veille, tout d'abord</li>
+          <li><strong>Simultanéité :</strong> pendant que, tandis que, au moment où, alors que, en même temps</li>
+          <li><strong>Postériorité :</strong> puis, ensuite, après que, le lendemain, enfin, finalement</li>
+          <li><strong>Soudaineté :</strong> soudain, tout à coup, brusquement, subitement</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Choisissez le connecteur approprié : «La peine de mort est injuste, ___ elle ne dissuade pas le crime. ___, des pays sans peine de mort ont un taux de criminalité faible. ___, la prison perpétuelle est une alternative suffisante.»</div>
+        <div class="ex-q"><strong>2.</strong> Analysez les connecteurs utilisés dans la Préface de 1832 de Hugo. Quels types dominent ? Pourquoi ?</div>
+        <div class="ex-q"><strong>3.</strong> Rédigez un paragraphe argumentatif sur le thème de l'éducation en utilisant au moins 5 connecteurs logiques de types différents.</div>
+      </div>`
+  },
+  {
+    id:'gt2', group:'Grammaire du Texte',
+    eyebrow:'Grammaire textuelle · Énonciation',
+    title:'L\'Énonciation — Situation et Marques Énonciatives',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 La situation d'énonciation</div>
+        <p class="c-text">L'énonciation désigne l'acte de produire un énoncé. Elle se définit par :</p>
+        <ul class="c-list">
+          <li><strong>L'énonciateur (je) :</strong> celui qui parle ou écrit</li>
+          <li><strong>Le destinataire (tu/vous) :</strong> celui à qui s'adresse l'énoncé</li>
+          <li><strong>Le moment de l'énonciation :</strong> le présent comme point de référence</li>
+          <li><strong>Le lieu de l'énonciation :</strong> ici comme espace de référence</li>
+        </ul>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Discours ancré vs récit coupé</div>
+        <table class="c-table">
+          <thead><tr><th></th><th>Discours ancré (dans l'énonciation)</th><th>Récit coupé (de l'énonciation)</th></tr></thead>
+          <tbody>
+            <tr><td>Pronoms</td><td>je, tu, nous, vous</td><td>il, elle, ils, elles</td></tr>
+            <tr><td>Temps dominants</td><td>Présent, futur, passé composé</td><td>Passé simple, imparfait</td></tr>
+            <tr><td>Indicateurs</td><td>maintenant, ici, demain, aujourd'hui</td><td>alors, là, le lendemain, ce jour-là</td></tr>
+            <tr><td>Exemple</td><td>Préface de Hugo : «Je…»</td><td>Claude Gueux : «Il y a sept ou huit ans…»</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Les modalisateurs (marques de la subjectivité)</div>
+        <ul class="c-list">
+          <li><strong>Adverbes :</strong> certainement, probablement, peut-être, sans doute, hélas</li>
+          <li><strong>Verbes modaux :</strong> devoir, pouvoir, sembler, paraître, croire, penser</li>
+          <li><strong>Guillemets de distanciation :</strong> il est «compétent» (doute ironique)</li>
+          <li><strong>Conditionnel journalistique :</strong> «Il aurait dit…» (information non confirmée)</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Identifiez la situation d'énonciation (qui parle ? à qui ? quand ? où ?) dans l'incipit du Dernier Jour : «Condamné à mort ! Voilà cinq semaines que j'habite avec cette pensée…»</div>
+        <div class="ex-q"><strong>2.</strong> Repérez les marques d'un discours ancré et d'un récit coupé dans deux extraits différents de Claude Gueux.</div>
+        <div class="ex-q"><strong>3.</strong> Relevez les modalisateurs dans la Préface de 1832 et classez-les. Que révèlent-ils sur la position de Hugo ?</div>
+      </div>`
+  },
+  {
+    id:'gt3', group:'Grammaire du Texte',
+    eyebrow:'Grammaire textuelle · Discours',
+    title:'Le Discours Rapporté — DD, DI, DIL',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Les trois formes du discours rapporté</div>
+        <table class="c-table">
+          <thead><tr><th>Forme</th><th>Caractéristiques</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">DD</span> Discours Direct</td><td>Guillemets + verbe introducteur + ponctuation d'origine</td><td><em>«Je mourrai demain», dit-il.</em></td></tr>
+            <tr><td><span class="tag">DI</span> Discours Indirect</td><td>Subordonnée + verbe introducteur + transpositions</td><td><em>Il dit qu'il mourrait le lendemain.</em></td></tr>
+            <tr><td><span class="tag">DIL</span> Discours Indirect Libre</td><td>Pas de guillemets, pas de verbe introducteur, ton du personnage conservé</td><td><em>Il mourrait le lendemain. Mais pourquoi lui ?</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Transpositions DD → DI</div>
+        <table class="c-table">
+          <thead><tr><th>DD</th><th>→ DI</th></tr></thead>
+          <tbody>
+            <tr><td>présent → </td><td>imparfait</td></tr>
+            <tr><td>futur simple → </td><td>conditionnel présent</td></tr>
+            <tr><td>passé composé → </td><td>plus-que-parfait</td></tr>
+            <tr><td>je / tu → </td><td>il/elle / il/elle</td></tr>
+            <tr><td>demain → </td><td>le lendemain</td></tr>
+            <tr><td>hier → </td><td>la veille</td></tr>
+            <tr><td>ici / maintenant → </td><td>là / alors / à ce moment-là</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Le DIL — fusion des voix</div>
+        <p class="c-text">Le Discours Indirect Libre (DIL) est une technique narrative majeure du XIXe siècle. Il mêle la voix du narrateur et celle du personnage sans marqueur formel.</p>
+        <div class="ex-box"><em>«Il n'avait pas voulu tuer. Mais qu'aurait-il pu faire d'autre ? La séparation d'avec Albin l'avait tué avant l'acte.»</em><br>→ DIL : pronoms 3ème personne (DI) + ton subjectif du personnage (DD)<cite>— Adaptation Claude Gueux</cite></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Transformez au DI : «Je n'obéirai pas à cet édit», dit Antigone. «Mon rôle n'est pas bon, mais c'est mon rôle», ajouta Créon.</div>
+        <div class="ex-q"><strong>2.</strong> Identifiez le type de discours dans chaque extrait d'Antigone et justifiez.</div>
+        <div class="ex-q"><strong>3.</strong> Réécrivez en DIL : «Il pensa : «Je suis seul. Personne ne me comprend. La mort sera ma seule liberté.»»</div>
+        <div class="ex-q"><strong>4.</strong> Comparez les effets du DD et du DIL dans la représentation de la conscience d'Antigone.</div>
+      </div>`
+  },
+
+  // ── STYLISTIQUE ───────────────────────────────────────────
+  {
+    id:'st1', group:'Stylistique',
+    eyebrow:'Stylistique · Figures d\'analogie',
+    title:'Métaphore, Comparaison, Personnification',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Toutes filières'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Les figures d'analogie — tableau comparatif</div>
+        <table class="c-table">
+          <thead><tr><th>Figure</th><th>Définition</th><th>Outil</th><th>Exemple littéraire</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">Comparaison</span></td><td>Rapproche deux réalités avec un outil</td><td>comme, tel, pareil à, semblable à</td><td><em>«On est pris comme un rat.»</em> (Chœur, Antigone)</td></tr>
+            <tr><td><span class="tag">Métaphore</span></td><td>Assimile directement, sans outil</td><td>Ø</td><td><em>«Mon esprit est en prison dans une idée.»</em> (Hugo)</td></tr>
+            <tr><td><span class="tag">Métaphore filée</span></td><td>Développée sur plusieurs lignes</td><td>Ø</td><td>La tragédie comme mécanique bien huilée (Chœur)</td></tr>
+            <tr><td><span class="tag">Personnification</span></td><td>Attribue des traits humains à un non-humain</td><td>Ø</td><td><em>«La Grève se réhabilite.»</em> (Préface)</td></tr>
+            <tr><td><span class="tag">Allégorie</span></td><td>Personnification développée sur tout un passage</td><td>Ø</td><td>Le bourreau comme fonctionnaire craintif (Préface)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Méthode d'analyse d'une figure</div>
+        <ul class="c-list num">
+          <li><strong>Nommer</strong> la figure précisément</li>
+          <li><strong>Citer</strong> l'exemple entre guillemets</li>
+          <li><strong>Analyser l'effet produit</strong> dans le contexte de l'œuvre</li>
+          <li><strong>Relier à la thèse</strong> ou à l'intention de l'auteur</li>
+        </ul>
+        <div class="ex-box"><strong>Exemple d'analyse :</strong><br><em>«La peine de mort est une amputation barbare.»</em> (Hugo, Préface)<br>→ <span class="tag">Métaphore</span> : la peine de mort (comparé) est assimilée à une amputation chirurgicale (comparant) sans outil comparatif. L'effet est de désigner la peine de mort comme une violence médicale inutile et irréversible, renforçant l'argumentation abolitioniste.</div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Identifiez et analysez la figure dans chaque extrait : «Le ressort est bandé» (Chœur) / «Mon corps est aux fers dans un cachot ; mon esprit est en prison dans une idée» (Hugo) / «Il voyait le forçat, non l'homme» (Hugo).</div>
+        <div class="ex-q"><strong>2.</strong> Transformez ces comparaisons en métaphores : «La tragédie est comme une machine. / Antigone est pareille à un rocher face à la tempête.»</div>
+        <div class="ex-q"><strong>3.</strong> Rédigez un paragraphe de 8 lignes sur la misère sociale en utilisant une métaphore filée.</div>
+      </div>`
+  },
+  {
+    id:'st2', group:'Stylistique',
+    eyebrow:'Stylistique · Figures d\'opposition',
+    title:'Antithèse, Oxymore, Paradoxe',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Toutes filières'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Figures qui opposent</div>
+        <ul class="c-list">
+          <li><strong>L'antithèse :</strong> oppose deux termes, groupes ou propositions contraires pour créer un contraste fort.<br><em>«Il voyait la faute, <strong>non</strong> la souffrance. Il voyait le forçat, <strong>non</strong> l'homme.»</em> (Hugo)</li>
+          <li><strong>L'oxymore :</strong> unit deux contraires en un seul groupe de mots, créant une tension paradoxale.<br><em>«Danse de fête <strong>macabre</strong>»</em> (Hugo) / <em>«C'est reposant, la tragédie»</em> (Anouilh)</li>
+          <li><strong>Le paradoxe :</strong> énoncé qui semble contradictoire mais révèle une vérité profonde.<br><em>«C'est propre, la tragédie.»</em> → la mort est «propre» car inévitable</li>
+          <li><strong>Le chiasme :</strong> croisement de deux structures parallèles (AB/BA).<br><em>«Non au tribunal, mais à l'échafaud ; non chez le juge, mais chez le bourreau.»</em></li>
+        </ul>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Fonctions dans l'argumentation hugolienne</div>
+        <p class="c-text">Hugo use massivement de ces figures pour révéler les contradictions du système judiciaire :</p>
+        <div class="ex-box red"><em>«La loi, qui a le droit de condamner, n'a pas le droit de tuer.»</em><br>→ Antithèse sur «condamner» vs «tuer» qui révèle l'hypocrisie : la loi fait ce qu'elle interdit à l'individu.</div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Identifiez la figure dans chaque exemple : «Le beau soleil de la couleur d'un linceul» / «On est venu tout nu, on repart tout nu» / «Il est mort vivant».</div>
+        <div class="ex-q"><strong>2.</strong> Rédigez trois phrases utilisant chacune une figure différente sur le thème «justice et injustice».</div>
+        <div class="ex-q"><strong>3.</strong> Analysez comment l'antithèse structure la confrontation Antigone-Créon.</div>
+      </div>`
+  },
+  {
+    id:'st3', group:'Stylistique',
+    eyebrow:'Stylistique · Figures de répétition',
+    title:'Anaphore, Gradation, Accumulation, Hyperbole',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Toutes filières'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Figures d'insistance et d'amplification</div>
+        <table class="c-table">
+          <thead><tr><th>Figure</th><th>Définition</th><th>Exemple</th><th>Effet</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">Anaphore</span></td><td>Répétition d'un mot en début de phrases/propositions</td><td><em>«Toujours seul… toujours glacé… toujours courbé»</em></td><td>Martèlement, obsession, oralité</td></tr>
+            <tr><td><span class="tag">Épiphore</span></td><td>Répétition en fin de phrases</td><td><em>«…de morir. …de morir.»</em></td><td>Résonance, insistance</td></tr>
+            <tr><td><span class="tag">Gradation</span></td><td>Progression par degrés d'intensité croissante (climax)</td><td><em>«Elle les use, les brise, les tord»</em></td><td>Amplification progressive</td></tr>
+            <tr><td><span class="tag">Accumulation</span></td><td>Entassement d'éléments de même nature</td><td><em>«Sévère, froid, minutieux, esclave…»</em></td><td>Effet de liste accablante</td></tr>
+            <tr><td><span class="tag">Hyperbole</span></td><td>Exagération expressive</td><td><em>«Mon âme était brisée»</em></td><td>Intensification émotionnelle</td></tr>
+            <tr><td><span class="tag">Litote</span></td><td>Dire moins pour suggérer plus</td><td><em>«Ce ne sera pas long»</em> = il mourra très bientôt</td><td>Ironie, pathétique</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Identifiez et nommez toutes les figures de répétition dans l'incipit du Dernier Jour.</div>
+        <div class="ex-q"><strong>2.</strong> Rédigez un court paragraphe engagé sur l'injustice sociale en utilisant une anaphore + une gradation.</div>
+        <div class="ex-q"><strong>3.</strong> Expliquez l'effet de la litote «ce ne sera pas long» dans le contexte du Dernier Jour.</div>
+      </div>`
+  },
+  {
+    id:'st4', group:'Stylistique',
+    eyebrow:'Stylistique · Registres',
+    title:'Les Registres Littéraires — Pathétique, Ironique, Satirique, Tragique',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Définition des registres</div>
+        <p class="c-text">Le registre littéraire est la tonalité dominante d'un texte, déterminée par les effets que l'auteur cherche à produire sur le lecteur/spectateur.</p>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Les quatre registres principaux des œuvres étudiées</div>
+        <ul class="c-list">
+          <li><strong>Pathétique :</strong> vise à provoquer pitié et émotion. Procédés : apostrophe, exclamation, champ de la douleur, antithèse vie/mort.<br><em>«C'était ma fille, ma Marie ! Elle ne m'avait pas reconnu !»</em></li>
+          <li><strong>Tragique :</strong> met en scène un destin inévitable et fatal. Procédés : ironie dramatique, chœur, fatalité, mort des personnages.<br><em>«Et voilà. Maintenant le ressort est bandé.»</em></li>
+          <li><strong>Ironique :</strong> dit le contraire de ce qu'on pense pour critiquer. Procédés : antiphrase, guillemets de distanciation, décalage contexte/propos.<br><em>«La Chambre se mit à pleurer sur la peine de mort» (fausse compassion)</em></li>
+          <li><strong>Satirique :</strong> ridiculise une cible par l'exagération ou l'ironie. Procédés : caricature, accumulation grotesque, ironie de situation.<br><em>Portrait de M. D. dans Claude Gueux</em></li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Identifiez le registre dominant dans chaque passage : scène Antigone-Marie (Dernier Jour) / discours du Chœur sur la tragédie / portrait de M. D. / dialogue Antigone-Créon.</div>
+        <div class="ex-q"><strong>2.</strong> Comment Hugo passe-t-il du registre ironique au registre pathétique dans la Préface ? Analysez la transition.</div>
+        <div class="ex-q"><strong>3.</strong> Rédigez un court texte (8-10 lignes) alternant registre satirique et pathétique sur le thème de la misère.</div>
+      </div>`
+  },
+
+  // ── LEXIQUE ──────────────────────────────────────────────
+  {
+    id:'lx1', group:'Lexique',
+    eyebrow:'Lexique · Champs sémantiques',
+    title:'Les Champs Lexicaux — Méthode et Analyse',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Toutes filières'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Définition et méthode</div>
+        <p class="c-text">Un champ lexical est un ensemble de mots (de natures grammaticales diverses) se rattachant à une même notion, un même thème ou une même réalité.</p>
+        <div class="rule-box"><h4>MÉTHODE EN 4 ÉTAPES</h4><p>1. <strong>Repérer</strong> les mots importants du passage<br>2. <strong>Regrouper</strong> par thème (noms, verbes, adjectifs, adverbes)<br>3. <strong>Nommer</strong> le thème central du champ<br>4. <strong>Analyser</strong> l'effet et le rôle dans le texte</p></div>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Champs lexicaux dans les œuvres étudiées</div>
+        <ul class="c-list">
+          <li><strong>Enfermement (Dernier Jour) :</strong> cachot, murailles, verrous, barreaux, pierre, fers, cellule, serrure → oppression physique</li>
+          <li><strong>Liberté (Dernier Jour) :</strong> ciel, soleil, fleurs, oiseaux, prairies, champs, air → symboles du monde perdu</li>
+          <li><strong>Mort (Dernier Jour, Claude Gueux) :</strong> condamné, guillotine, bourreau, échafaud, couperet, exécution, linceul</li>
+          <li><strong>Misère (Claude Gueux) :</strong> pauvre, pain, froid, faim, indigent, dénuement, bidonville</li>
+          <li><strong>Tragédie (Antigone) :</strong> destin, fatalité, mort, inévitable, ressort, piège, fin</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Relevez et classez les champs lexicaux dans la description du cachot (ch. X, Dernier Jour). Quel effet d'ensemble produisent-ils ?</div>
+        <div class="ex-q"><strong>2.</strong> Construisez le champ lexical de la «justice» tel qu'il apparaît dans la Préface de 1832.</div>
+        <div class="ex-q"><strong>3.</strong> Rédigez un paragraphe descriptif de 8 lignes dominé par le champ lexical de l'enfermement.</div>
+      </div>`
+  },
+  {
+    id:'lx2', group:'Lexique',
+    eyebrow:'Lexique · Niveaux de langue',
+    title:'Les Niveaux de Langue — Du Soutenu au Familier',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Tronc Commun'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'1ère Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Les quatre niveaux</div>
+        <table class="c-table">
+          <thead><tr><th>Niveau</th><th>Vocabulaire</th><th>Syntaxe</th><th>Contexte</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">Soutenu</span></td><td>Recherché, précis, littéraire</td><td>Complexe, élaborée</td><td>Textes littéraires, discours officiels</td></tr>
+            <tr><td><span class="tag">Courant</span></td><td>Usuel, standard</td><td>Correcte</td><td>Presse, conversation ordinaire</td></tr>
+            <tr><td><span class="tag">Familier</span></td><td>Relâché, contractions</td><td>Simplifiée</td><td>Conversations informelles</td></tr>
+            <tr><td><span class="tag">Argotique/Vulgaire</span></td><td>Mots de groupe, grossiers</td><td>Très relâchée</td><td>À éviter dans l'écrit scolaire</td></tr>
+          </tbody>
+        </table>
+        <div class="ex-box"><strong>Même idée, niveaux différents :</strong><br>Soutenu : «Je consens à affronter la mort.» / Courant : «Je veux bien mourir.» / Familier : «Je m'en fous de crever.»</div>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 L'argot dans Le Dernier Jour — Chapitre V</div>
+        <p class="c-text">Hugo consacre un chapitre entier à l'argot des prisonniers, qu'il voit comme «une excroissance hideuse sur la langue générale» — mais aussi comme une langue vivante et fascinante.</p>
+        <ul class="c-list">
+          <li>«Épouser la veuve» = être pendu (métaphore argotique)</li>
+          <li>«La sorbonne» = la tête qui pense / «la tronche» = la tête coupée</li>
+          <li>«Le taule» = le bourreau</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Classez ces expressions selon leur niveau : «rigoler / se divertir / prendre du bon temps / s'ébaudir».</div>
+        <div class="ex-q"><strong>2.</strong> Réécrivez la réplique du garde (Antigone, scène de l'arrestation) en niveau soutenu. Analysez le changement d'effet.</div>
+        <div class="ex-q"><strong>3.</strong> Expliquez pourquoi le contraste de niveaux de langue dans Antigone (gardes vs Antigone) est un procédé tragicomique.</div>
+      </div>`
+  },
+
+  // ── TYPES DE TEXTES ─────────────────────────────────────
+  {
+    id:'tt1', group:'Types de Textes',
+    eyebrow:'Types textuels · Argumentation',
+    title:'Le Texte Argumentatif — Structure et Procédés',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Structure canonique</div>
+        <ul class="c-list num">
+          <li><strong>Introduction :</strong> Accroche → Contextualisation → Problématique → Annonce du plan</li>
+          <li><strong>Développement :</strong> Thèse → Arguments → Exemples → Réfutation (concession + contre-argument)</li>
+          <li><strong>Conclusion :</strong> Bilan des arguments → Réponse à la problématique → Ouverture</li>
+        </ul>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Les stratégies rhétoriques (Aristote)</div>
+        <ul class="c-list">
+          <li><strong>Ethos :</strong> Appel à l'autorité de l'auteur. <em>«En tant qu'auteur engagé, je…»</em></li>
+          <li><strong>Logos :</strong> Appel à la raison. <em>«Les statistiques prouvent que… / La logique veut que…»</em></li>
+          <li><strong>Pathos :</strong> Appel aux émotions. <em>«Imaginez cet homme qui…»</em></li>
+        </ul>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 La concession et la réfutation</div>
+        <div class="rule-box"><h4>STRUCTURE DE LA RÉFUTATION PAR CONCESSION</h4><p><strong>1. Concession :</strong> Certes, il est vrai que, on peut admettre que…<br><strong>2. Contre-argument :</strong> mais, cependant, néanmoins, or…<br><strong>3. Exemple/Preuve :</strong> Par exemple, comme le montre…<br><strong>4. Conclusion partielle :</strong> Ainsi, il ressort que…</p></div>
+        <div class="ex-box blue"><em>«Certes, on peut arguer que la peine de mort protège la société. Or, les études criminologiques montrent que les pays l'ayant abolie n'ont pas vu leur criminalité augmenter. Ainsi, cet argument ne résiste pas à l'examen des faits.»</em></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Reconstituez la structure argumentative de la Préface de 1832 : identifiez la thèse, les 3 arguments, les exemples, les réfutations.</div>
+        <div class="ex-q"><strong>2.</strong> Rédigez un paragraphe argumentatif complet sur : «La société est-elle responsable des crimes ?» en utilisant concession + réfutation.</div>
+        <div class="ex-q"><strong>3.</strong> Rédigez l'introduction et la conclusion d'un essai sur : «La littérature peut-elle changer le monde ?»</div>
+      </div>`
+  },
+  {
+    id:'tt2', group:'Types de Textes',
+    eyebrow:'Types textuels · Narration',
+    title:'Le Texte Narratif — Récit, Narrateur, Focalisation',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Tronc Commun'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'1ère Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Les instances narratives</div>
+        <table class="c-table">
+          <thead><tr><th>Instance</th><th>Définition</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Auteur réel</strong></td><td>Personne historique qui écrit le livre</td><td>Victor Hugo (1802-1885)</td></tr>
+            <tr><td><strong>Narrateur</strong></td><td>Voix fictive qui raconte</td><td>Le «je» anonyme du Dernier Jour</td></tr>
+            <tr><td><strong>Personnage</strong></td><td>Être fictif dans la diégèse</td><td>Claude Gueux, Antigone</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Les types de narration</div>
+        <ul class="c-list">
+          <li><strong>Narration à la 1ère personne :</strong> Identification maximale. Focalisation interne. <em>Le Dernier Jour</em> → le lecteur «pense» comme le condamné</li>
+          <li><strong>Narration à la 3ème personne omnisciente :</strong> Distance analytique. Le narrateur sait tout, commente. <em>Claude Gueux</em> → le narrateur accuse la société</li>
+        </ul>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Les trois focalisations</div>
+        <ul class="c-list">
+          <li><strong>Focalisation zéro (omnisciente) :</strong> Le narrateur en sait plus que les personnages</li>
+          <li><strong>Focalisation interne :</strong> Le narrateur voit à travers un personnage</li>
+          <li><strong>Focalisation externe :</strong> Le narrateur observe sans accéder aux pensées</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Comparez les effets de la 1ère et de la 3ème personne dans les deux œuvres de Hugo. Laquelle est plus efficace pour le plaidoyer ? Justifiez.</div>
+        <div class="ex-q"><strong>2.</strong> Réécrivez le début de Claude Gueux à la 1ère personne. Quels éléments devez-vous modifier ?</div>
+        <div class="ex-q"><strong>3.</strong> Identifiez la focalisation dans chaque extrait et justifiez votre réponse.</div>
+      </div>`
+  },
+  {
+    id:'tt3', group:'Types de Textes',
+    eyebrow:'Types textuels · Description',
+    title:'Le Texte Descriptif — Organisation et Procédés',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'Tronc Commun'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Caractéristiques de la description</div>
+        <ul class="c-list">
+          <li><strong>Temps :</strong> imparfait (état) ou présent (description actualisée)</li>
+          <li><strong>Organisation spatiale :</strong> du haut en bas, du général au particulier, du centre vers la périphérie</li>
+          <li><strong>Procédés :</strong> accumulation d'adjectifs, comparaisons, métaphores, champs lexicaux</li>
+          <li><strong>Connecteurs spatiaux :</strong> à gauche, en face, au fond, en haut, au-dessus, derrière</li>
+        </ul>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Description objective vs subjective</div>
+        <div class="ex-box"><strong>Description objective (Hugo, ch. X) :</strong><br><em>«Huit pieds carrés. Quatre murailles de pierre de taille qui s'appuient à angle droit sur un pavé de dalles.»</em><br>→ Chiffres, géométrie : déshumanisation froide de l'espace</div>
+        <div class="ex-box green"><strong>Description subjective (Hugo) :</strong><br><em>«Et ces champs pleins de fleurs, ces moissons dorées, ces prairies — tout cela ne m'appartient plus !»</em><br>→ Mots affectifs, exclamation : la nature vue à travers l'émotion du condamné</div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Analysez l'organisation spatiale de la description du cachot (ch. X). Quel chemin le regard suit-il ?</div>
+        <div class="ex-q"><strong>2.</strong> Rédigez la description d'un lieu oppressant en utilisant les procédés hugoliens (champ lexical de la pierre, géométrie froide, absence de nature).</div>
+        <div class="ex-q"><strong>3.</strong> Comparez la description du cachot et celle de la nature (ch. VIII) : quels champs lexicaux s'opposent ? Quel effet cela produit-il ?</div>
+      </div>`
+  },
+
+  // ── OUTILS DE PRODUCTION ÉCRITE ──────────────────────────
+  {
+    id:'pe1', group:'Production Écrite',
+    eyebrow:'Méthodologie · Écrits fonctionnels',
+    title:'Le Résumé et le Compte Rendu de Lecture',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Le Résumé — définition et méthode</div>
+        <p class="c-text">Le résumé est une réduction fidèle d'un texte en un nombre de mots imposé (généralement le quart ou le tiers du texte d'origine), dans un style personnel mais sans jugement.</p>
+        <ul class="c-list num">
+          <li>Lecture active : repérer les idées principales et les arguments</li>
+          <li>Dégager le plan : introduction, développement, conclusion du texte source</li>
+          <li>Rédiger en reformulant sans paraphrase ni citation directe</li>
+          <li>Vérifier le nombre de mots et la fidélité aux idées</li>
+        </ul>
+        <div class="rule-box"><h4>RÈGLES ABSOLUES DU RÉSUMÉ</h4><p>❌ Ne pas ajouter d'idées personnelles<br>❌ Ne pas utiliser de citations (reformuler)<br>❌ Ne pas reproduire les exemples du texte<br>✔ Conserver l'ordre logique du texte<br>✔ Utiliser ses propres mots<br>✔ Respecter le point de vue de l'auteur</p></div>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Le Compte Rendu de Lecture</div>
+        <p class="c-text">Le compte rendu de lecture est plus complet que le résumé. Il comprend :</p>
+        <ul class="c-list">
+          <li><strong>Identification :</strong> auteur, titre, date, genre, éditeur</li>
+          <li><strong>Résumé de l'œuvre :</strong> intrigue, personnages, thèmes principaux</li>
+          <li><strong>Analyse :</strong> procédés d'écriture, intérêt littéraire</li>
+          <li><strong>Appréciation personnelle :</strong> points forts, faiblesses, intérêt du sujet</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Résumez la Préface de 1832 de Hugo en 150 mots maximum.</div>
+        <div class="ex-q"><strong>2.</strong> Rédigez un compte rendu de lecture de Claude Gueux (200 mots) en suivant la structure indiquée.</div>
+        <div class="ex-q"><strong>3.</strong> Distinguez dans ce passage ce qui relève de l'idée principale et ce qui relève de l'exemple illustratif (à ne pas reprendre dans le résumé).</div>
+      </div>`
+  },
+  {
+    id:'pe2', group:'Production Écrite',
+    eyebrow:'Méthodologie · Essai',
+    title:'L\'Essai Argumentatif — Rédiger un Développement',
+    badges:[{c:'rgba(192,120,48,.12)',tc:'#c07830',t:'1ère Bac'},{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 L'introduction d'un essai</div>
+        <ul class="c-list num">
+          <li><strong>Accroche :</strong> citation, fait marquant, question, paradoxe</li>
+          <li><strong>Contextualisation :</strong> présentation du thème, de l'œuvre, de l'auteur</li>
+          <li><strong>Problématique :</strong> la question centrale à laquelle l'essai répondra</li>
+          <li><strong>Annonce du plan :</strong> présenter les 2-3 axes de développement</li>
+        </ul>
+        <div class="ex-box"><strong>Exemple d'introduction :</strong><br><em>«Victor Hugo affirmait vouloir faire "saigner un cœur sous l'œs triplex du magistrat". Cette formule soulève une question fondamentale : la littérature peut-elle réellement changer les mentalités et influencer les lois ? À travers Le Dernier Jour d'un Condamné et Claude Gueux, nous montrerons d'abord comment Hugo émeut avant de convaincre, puis en quoi son plaidoyer a eu un impact réel sur l'histoire.»</em></div>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Les transitions entre parties</div>
+        <ul class="c-list">
+          <li><strong>Bilan partiel :</strong> «Ainsi avons-nous vu que…»</li>
+          <li><strong>Articulation :</strong> «Cependant, si l'émotion prépare le terrain, peut-elle seule convaincre ?»</li>
+          <li><strong>Annonce de la partie suivante :</strong> «C'est pourquoi il convient d'examiner…»</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICES</div>
+        <div class="ex-q"><strong>1.</strong> Rédigez l'introduction complète d'un essai sur : «La peine de mort est-elle encore défendable au XXIe siècle ?»</div>
+        <div class="ex-q"><strong>2.</strong> Rédigez une transition entre deux parties sur le thème : «Responsabilité individuelle et responsabilité sociale dans le crime.»</div>
+        <div class="ex-q"><strong>3.</strong> Rédigez la conclusion d'un essai sur Antigone : «La désobéissance civile est-elle un droit ou un devoir ?»</div>
+      </div>`
+  },
+  {
+    id:'pe3', group:'Production Écrite',
+    eyebrow:'Méthodologie · Commentaire',
+    title:'Le Commentaire Littéraire — Méthode Complète',
+    badges:[{c:'rgba(26,92,58,.12)',tc:'#1a5c3a',t:'2ème Bac'}],
+    content:`
+      <div class="c-section">
+        <div class="c-section-title">📌 Qu'est-ce qu'un commentaire ?</div>
+        <p class="c-text">Le commentaire littéraire analyse un texte en montrant comment la forme (procédés d'écriture) et le fond (idées, émotions) se combinent pour produire du sens et des effets sur le lecteur.</p>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Structure du commentaire</div>
+        <ul class="c-list num">
+          <li><strong>Introduction :</strong> situer l'extrait + problématique (en quoi ce texte est-il remarquable ?) + annonce de 2 axes</li>
+          <li><strong>Axe I :</strong> Idée directrice → sous-parties (procédé → citation → analyse → effet)</li>
+          <li><strong>Axe II :</strong> Même structure</li>
+          <li><strong>Conclusion :</strong> Bilan des deux axes + réponse à la problématique + ouverture</li>
+        </ul>
+      </div>
+      <div class="c-section">
+        <div class="c-section-title">📌 Analyser un procédé — formule type</div>
+        <div class="rule-box"><h4>FORMULE D'ANALYSE STYLISTIQUE</h4><p>«[Procédé] : "[Citation exacte]" → [Analyse de l'effet] → [Portée dans le contexte de l'œuvre]»<br><br>Exemple : «L'anaphore de "toujours" : "toujours seul avec elle, toujours glacé, toujours courbé" crée un effet de martèlement qui traduit l'obsession permanente du condamné pour la mort imminente, rendant sa souffrance mentale palpable au lecteur.»</p></div>
+      </div>
+      <div class="ex-block">
+        <div class="ex-block-title">✏️ EXERCICE COMPLET</div>
+        <div class="ex-q"><strong>Sujet :</strong> Rédigez un commentaire littéraire de l'incipit du Dernier Jour («Condamné à mort ! Voilà cinq semaines…») en deux axes : I) Un incipit-choc aux effets stylistiques saisissants ; II) Un plaidoyer incarné contre la peine de mort.</div>
+      </div>`
+  }
+];
+
+// ════════════════════════════════════════════════════════════
+// DATA — PROGRESSIONS
+// ════════════════════════════════════════════════════════════
+const PROGRESSIONS = {
+  tc: {
+    label:'Tronc Commun',
+    color:'#c07830',
+    desc:'4 heures/semaine — Mise à niveau et consolidation des acquis du collège',
+    modules:[
+      {
+        num:1, color:'#c07830',
+        titre:'Mise à niveau — Textes divers et typologies textuelles',
+        oeuvre:'Textes narratif, descriptif, argumentatif, prescriptif',
+        seqs:[
+          {titre:'Les types de textes — caractéristiques et fonctions', actes:['Lecture de documents variés','Types de phrases','Présentations orales','Production de textes courts']},
+          {titre:'Le texte narratif — progression et point de vue', actes:['Lecture analytique','Le passé simple et l\'imparfait','Jeux de rôle','Raconter en changeant le point de vue']},
+          {titre:'Le texte descriptif — organisation et fonctions', actes:['Lecture méthodique','Les expansions du nom','Simulations','Insérer une description']},
+          {titre:'Le texte argumentatif — thèse et arguments', actes:['Lecture sélective','Connecteurs logiques','Débats','Exprimer un point de vue']},
+          {titre:'Le texte prescriptif — marques et enjeux', actes:['Groupement de textes','L\'impératif et l\'infinitif','Présentations','Rédiger un texte prescriptif']},
+        ]
+      },
+      {
+        num:2, color:'#1a3a6c',
+        titre:'La nouvelle réaliste',
+        oeuvre:'Maupassant : «La ficelle» ou «Aux champs»',
+        seqs:[
+          {titre:'Le genre de la nouvelle réaliste — caractéristiques', actes:['Lecture analytique de l\'œuvre intégrale','Champ lexical du réalisme','Présentation orale du genre','Fiche de lecture']},
+          {titre:'La structure narrative — action et personnages', actes:['Lecture méthodique d\'extraits','Les temps du récit','Débat sur le réalisme','Récit avec changement de personnage']},
+          {titre:'La description dans la nouvelle réaliste', actes:['Étude des passages descriptifs','Les adjectifs et les GN','Analyse d\'image','Insérer un portrait']},
+          {titre:'La poésie — l\'ode et la chanson', actes:['Lecture de poèmes','Versification, rythme','Récitation poétique','Rédiger à la manière de…']},
+          {titre:'Bilan — Production finale du projet', actes:['Compte rendu de lecture','Bilan linguistique','Présentation du projet','Projet d\'écriture collectif']},
+        ]
+      },
+      {
+        num:3, color:'#1a5c3a',
+        titre:'La nouvelle fantastique',
+        oeuvre:'Mérimée : «La Vénus d\'Ille» ou Gautier : «Le chevalier double»',
+        seqs:[
+          {titre:'Le genre fantastique — définition et caractéristiques', actes:['Observation et analyse','Les subordonnées','Jeux de rôle','Écriture fantastique']},
+          {titre:'L\'intrusion du surnaturel — procédés et effets', actes:['Lecture analytique','L\'accord du participe passé','Débat','Réécriture']},
+          {titre:'Le dénouement ambigu — tension et mystère', actes:['Lecture sélective','Les modalisateurs','Présentation','Imaginer un dénouement']},
+          {titre:'La poésie — le sonnet', actes:['Étude de 2 sonnets','Formes fixes, rime','Récitation','Écrire un sonnet']},
+          {titre:'Synthèse — Réaliste vs Fantastique', actes:['Groupement de textes comparatif','Révisions linguistiques','Exposé comparatif','Production finale']},
+        ]
+      },
+      {
+        num:4, color:'#c0392b',
+        titre:'Le théâtre — La comédie',
+        oeuvre:'Molière : «Le Bourgeois Gentilhomme»',
+        seqs:[
+          {titre:'Le genre théâtral — conventions et spécificités', actes:['Lecture d\'extraits clés','Discours rapportés','Mise en voix','Résumé de scène']},
+          {titre:'Les personnages — rôles sociaux et caricature', actes:['Lecture méthodique','Les niveaux de langue','Jeu de rôle','Portrait caricatural']},
+          {titre:'Les formes du comique — procédés et effets', actes:['Étude du comique','Les subordonnées circonstancielles','Jouer une scène','Réécrire une scène']},
+          {titre:'La poésie libre — vers libres et prose poétique', actes:['Lecture de poèmes libres','Rythme et musicalité','Déclamation','Écriture créative']},
+          {titre:'Bilan — Projet théâtral final', actes:['Fiche de lecture','Bilan de langue','Présentation orale du projet','Projet de classe']},
+        ]
+      },
+    ]
+  },
+  bac1: {
+    label:'1ère Bac',
+    color:'#1a3a6c',
+    desc:'2 à 5 heures/semaine selon filière — Approfondissement et autonomisation',
+    modules:[
+      {
+        num:1, color:'#1a5c3a',
+        titre:'Roman autobiographique',
+        oeuvre:'Ahmed Sefrioui : «La Boîte à merveilles»',
+        seqs:[
+          {titre:'L\'écriture autobiographique — pacte et caractéristiques', actes:['Lecture analytique de l\'incipit','L\'énonciation — le «pacte du Je»','Présentation orale : «Qui raconte ?»','Écriture autobiographique courte']},
+          {titre:'Le temps et l\'espace dans l\'autobiographie', actes:['Étude des repères spatio-temporels','Les indicateurs temporels','Compte rendu de film documentaire','Récit de vie — «Un souvenir d\'enfance»']},
+          {titre:'Les personnages — auteur, narrateur, protagoniste', actes:['Lecture méthodique d\'extraits','La phrase complexe','Débat : vérité et fiction dans l\'autobiographie','Rédiger un portrait autobiographique']},
+          {titre:'La poésie lyrique maghrébine', actes:['Lecture de poèmes d\'auteurs marocains','Figures de style lyriques','Récitation expressive','Écriture d\'invention lyrique']},
+          {titre:'Synthèse — Écrits proches de l\'autobiographie', actes:['Groupement de textes','DIL et formes du discours','Exposé : les genres autobiographiques','Résumé et fiche de lecture']},
+        ]
+      },
+      {
+        num:2, color:'#8e44ad',
+        titre:'Roman de science-fiction',
+        oeuvre:'Pierre Boulle : «La Planète des singes»',
+        seqs:[
+          {titre:'Les caractéristiques de la SF — anticipation et hypothèse', actes:['Lecture de l\'incipit','Le conditionnel et le futur','Présentation : SF et sociétés','Récit imaginaire court']},
+          {titre:'L\'inversion des rôles — satire sociale implicite', actes:['Lecture analytique','La comparaison et la métaphore','Débat : que dit la SF de notre monde ?','Écriture satirique']},
+          {titre:'L\'espace et le temps — voyage et décalage', actes:['Lecture sélective','La voix passive','Compte rendu de film de SF','Production : un texte de SF']},
+          {titre:'Poésie surréaliste — image et liberté', actes:['Étude de poèmes surréalistes','Figures d\'analogie insolites','Jeu poétique surréaliste','Écriture surréaliste']},
+          {titre:'Bilan — SF, fantastique et réalisme comparés', actes:['Groupement de textes','Révisions stylistiques','Exposé comparatif','Production finale du projet']},
+        ]
+      },
+      {
+        num:3, color:'#c0392b',
+        titre:'Roman à thèse',
+        oeuvre:'Victor Hugo : «Le Dernier Jour d\'un Condamné»',
+        seqs:[
+          {titre:'L\'incipit — la voix du condamné', actes:['Lecture de l\'incipit (ch. I)','Anaphore et figures de répétition','«Condamné à mort !» — mise en voix','Écrire un incipit percutant']},
+          {titre:'Le cachot — réalisme et dénonciation', actes:['Lecture ch. X — description du cachot','Champs lexicaux de l\'enfermement','Analyse d\'image carcérale','Description engagée']},
+          {titre:'Le discours rapporté — voix intérieures', actes:['Lecture ch. XLIII — la petite Marie','DD, DI, DIL','Jeu de rôle — procès fictif','Scène pathétique']},
+          {titre:'La Préface de 1832 — plaidoyer explicite', actes:['Lecture de la Préface','Connecteurs logiques et argumentation','Débat : pour ou contre la peine de mort','Essai argumentatif']},
+          {titre:'Poésie engagée', actes:['Lecture de poèmes engagés','Registres : tragique, pathétique, satirique','Récitation d\'un poème engagé','Production : un poème de dénonciation']},
+        ]
+      },
+      {
+        num:4, color:'#8e44ad',
+        titre:'Tragédie moderne',
+        oeuvre:'Jean Anouilh : «Antigone»',
+        seqs:[
+          {titre:'Le Prologue — dispositif théâtral original', actes:['Lecture et analyse du Prologue','Expansions du nom — le portrait','Présentation orale d\'un personnage','Écrire une scène d\'exposition']},
+          {titre:'Antigone et Créon — conflit de valeurs', actes:['Lecture du dialogue central','Types de phrases expressives','Débat : qui a raison ?','Dissertation — «Antigone ou Créon ?»']},
+          {titre:'Le Chœur — définition de la tragédie', actes:['Lecture du discours du Chœur','Métaphore filée et figures d\'opposition','Exposé : tragédie antique vs moderne','Commentaire du discours du Chœur']},
+          {titre:'Contexte 1944 — lecture politique', actes:['Dossier historique : l\'Occupation','Modalisation et point de vue','Table ronde : œuvre et contexte','Paragraphe argumentatif sur le contexte']},
+          {titre:'Poésie épique — grandeur et héroïsme', actes:['Lecture de poèmes épiques','Le registre épique','Déclamation épique','Synthèse : Antigone, une héroïne ?']},
+        ]
+      },
+    ]
+  },
+  bac2: {
+    label:'2ème Bac',
+    color:'#1a5c3a',
+    desc:'2 à 5 heures/semaine selon filière — Maîtrise et ouverture culturelle',
+    modules:[
+      {
+        num:1, color:'#c07830',
+        titre:'Conte philosophique',
+        oeuvre:'Voltaire : «Candide»',
+        seqs:[
+          {titre:'Le conte philosophique — genre et conventions', actes:['Lecture analytique de l\'incipit','Le lexique du raisonnement','Présentation : Voltaire et les Lumières','Texte de réflexion']},
+          {titre:'L\'ironie voltairienne — masques et satire', actes:['Étude de la satire','Ironie — procédés et effets','Débat : l\'optimisme est-il raisonnable ?','Écriture satirique à la manière de Voltaire']},
+          {titre:'Les thèmes — guerre, religion, bonheur', actes:['Groupement de textes','Registres et tonalités','Exposé thématique','Résumé de texte d\'idées']},
+          {titre:'Poésie libre et prose poétique', actes:['Lecture comparative','Formes et rythmes libres','Récitation de prose poétique','Écriture créative poétique']},
+          {titre:'Synthèse — Le conte philosophique et la critique sociale', actes:['Compte rendu de lecture','Révisions stylistiques','Rendre compte d\'une recherche','Production finale du projet']},
+        ]
+      },
+      {
+        num:2, color:'#1a5c3a',
+        titre:'Roman maghrébin contemporain',
+        oeuvre:'Mohammed Khaïr-Eddine : «Il était une fois un vieux couple heureux»',
+        seqs:[
+          {titre:'L\'identité maghrébine et l\'écriture en français', actes:['Lecture de l\'incipit','Le dialogue dans le récit','Présentation : la littérature maghrébine','Récit sur la vie simple']},
+          {titre:'La description physique et morale — personnages', actes:['Étude des portraits','Description valorisante et dévalorisante','Débat : culture et identité','Portrait littéraire']},
+          {titre:'Lieux et temps — la campagne marocaine', actes:['Lecture sélective','Les procédés de l\'argumentation dans le récit','Analyse d\'images du Maroc rural','Réécriture — changement de point de vue']},
+          {titre:'Poésie contemporaine marocaine', actes:['Lecture de poèmes contemporains marocains','Intertextualité et modernité','Récitation et commentaire','Écriture d\'un poème en hommage']},
+          {titre:'Synthèse — Interculturel et universalité', actes:['Compte rendu de lecture','Révisions grammaticales','Exposé comparatif','Production argumentative finale']},
+        ]
+      },
+      {
+        num:3, color:'#1a3a6c',
+        titre:'Roman réaliste',
+        oeuvre:'Honoré de Balzac : «Le Père Goriot»',
+        seqs:[
+          {titre:'L\'illusion du réel — procédés d\'authentification', actes:['Lecture de l\'incipit et descriptions','Lexique technique et spécialisé','Présentation : Balzac et la Comédie Humaine','Description réaliste d\'un milieu social']},
+          {titre:'Les techniques narratives — récit, dialogue, monologue', actes:['Étude comparative de passages','Voix narrative et focalisation','Débat : le réalisme est-il toujours vrai ?','Insertion d\'un monologue intérieur']},
+          {titre:'La description et ses fonctions dans le roman réaliste', actes:['Lecture sélective des descriptions','Niveaux de langue et registres','Analyse d\'œuvres picturales réalistes','Résumé d\'un chapitre']},
+          {titre:'Poésie romantique', actes:['Lecture de poèmes romantiques','Le registre lyrique','Récitation romantique','Écriture d\'un poème romantique']},
+          {titre:'Synthèse finale — Le roman réaliste et son époque', actes:['Compte rendu de l\'œuvre complète','Révisions générales','Entretien oral sur l\'œuvre','Essai de synthèse final']},
+        ]
+      },
+    ]
+  }
+};
+
+// ════════════════════════════════════════════════════════════
+// DATA — FICHES D'ACTIVITÉS
+// ════════════════════════════════════════════════════════════
+const FICHES = [
+  {
+    type:'lecture', icon:'📖', title:'La Lecture Méthodique',
+    desc:'Analyse structurée d\'un texte littéraire : observation, interprétation, construction du sens',
+    tags:['Tous niveaux','Œuvre intégrale','Extrait'],
+    modal:{
+      title:'Fiche — La Lecture Méthodique',
+      body:`<p style="margin-bottom:1rem;line-height:1.75">La lecture méthodique <strong>relie constamment observation et interprétation</strong> et fait participer activement l'élève à la construction du sens à partir de réseaux d'indices textuels et discursifs.</p>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--bleu);margin-bottom:.5rem;letter-spacing:.1em;">ÉTAPES DE LA DÉMARCHE</h4>
+      <ol style="padding-left:1.4rem;font-size:.9rem;line-height:1.75;margin-bottom:1rem">
+        <li>Lecture silencieuse et identification du genre et du type de texte</li>
+        <li>Repérage des indices textuels significatifs (champs lexicaux, figures, temps verbaux…)</li>
+        <li>Formulation d'hypothèses de sens</li>
+        <li>Analyse détaillée des procédés d'écriture</li>
+        <li>Interprétation et mise en relation avec l'œuvre globale</li>
+      </ol>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--bleu);margin-bottom:.5rem;letter-spacing:.1em;">OBJECTIFS (Orientations 2007)</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>Comprendre les principes sous-jacents de la composition de l'œuvre</li>
+        <li>Analyser le contenu, y compris le non-dit</li>
+        <li>Interroger les personnages et sonder leur psychologie</li>
+        <li>Étudier éléments de fiction, réseaux de personnages, espace et temps</li>
+      </ul>`
+    }
+  },
+  {
+    type:'lecture', icon:'📚', title:'La Lecture Analytique',
+    desc:'Étude détaillée des techniques d\'écriture et de leurs effets sur le lecteur',
+    tags:['1ère Bac','2ème Bac','Extrait choisi'],
+    modal:{
+      title:'Fiche — La Lecture Analytique',
+      body:`<p style="line-height:1.75;margin-bottom:1rem">La lecture analytique <strong>s'attache à dégager le sens d'un texte par une étude détaillée des techniques d'écriture</strong>, et s'intéresse aux effets que produisent ces techniques sur le lecteur.</p>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--bleu);margin-bottom:.5rem;letter-spacing:.1em;">OUTILS D'ANALYSE</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>Figures de style et leurs effets</li>
+        <li>Registres et tonalités</li>
+        <li>Champs lexicaux et réseaux de sens</li>
+        <li>Procédés de la narration (voix, focalisation, temps)</li>
+        <li>Structure et progression dramatique</li>
+      </ul>`
+    }
+  },
+  {
+    type:'lecture', icon:'🔍', title:'Le Groupement de Textes',
+    desc:'Confrontation de textes du même genre ou de genres apparentés pour dégager des caractéristiques textuelles',
+    tags:['Tous niveaux','Comparaison','Intertextualité'],
+    modal:{
+      title:'Fiche — Groupement de Textes',
+      body:`<p style="line-height:1.75;margin-bottom:1rem">Le groupement de textes <strong>confronte des textes appartenant au même genre ou à des genres apparentés</strong> pour mettre en évidence des caractéristiques textuelles et discursives significatives.</p>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--bleu);margin-bottom:.5rem;letter-spacing:.1em;">TYPES DE GROUPEMENTS POSSIBLES</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>Même genre (roman réaliste + autobiographie + nouvelle)</li>
+        <li>Même thème traité différemment (la peine de mort chez Hugo et Camus)</li>
+        <li>Même époque, genres différents (prose + poésie romantiques)</li>
+        <li>Texte source + adaptation (roman + film + BD)</li>
+      </ul>`
+    }
+  },
+  {
+    type:'langue', icon:'📝', title:'Activités de Langue Intégrées',
+    desc:'Pratique raisonnée de la langue au service de la communication — grammaire en contexte',
+    tags:['Tous niveaux','En contexte','Fonctionnelle'],
+    modal:{
+      title:'Fiche — Activités de Langue',
+      body:`<p style="line-height:1.75;margin-bottom:1rem">Selon les Orientations 2007, <strong>les activités de langue visant la maîtrise du fonctionnement de la langue</strong>, le recours à la terminologie sera au service de la communication et celle-ci ne pourra en aucun cas constituer un objet d'étude en soi.</p>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--bleu);margin-bottom:.5rem;letter-spacing:.1em;">DEUX AXES</h4>
+      <p style="font-size:.9rem;line-height:1.75;margin-bottom:.75rem"><strong>1. Grammaire de la phrase :</strong> types de phrases, voix, modes et temps, subordination</p>
+      <p style="font-size:.9rem;line-height:1.75"><strong>2. Grammaire du texte :</strong> cohérence et cohésion, connecteurs, discours rapporté, énonciation, champs lexicaux</p>`
+    }
+  },
+  {
+    type:'langue', icon:'🔡', title:'Grammaire de la Phrase',
+    desc:'Types de phrases, voix, subordination, modes et temps — maîtrise du fonctionnement de la phrase',
+    tags:['Tronc Commun','1ère Bac','Systémique'],
+    modal:{
+      title:'Fiche — Grammaire de la Phrase',
+      body:`<ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.9">
+        <li>Types de phrases : déclarative, interrogative, exclamative, injonctive</li>
+        <li>Formes : affirmative/négative, active/passive, personnelle/impersonnelle</li>
+        <li>Modes verbaux : indicatif, subjonctif, conditionnel, impératif</li>
+        <li>Temps du récit : passé simple, imparfait, plus-que-parfait</li>
+        <li>La coordination et la subordination</li>
+        <li>L'accord du participe passé</li>
+      </ul>`
+    }
+  },
+  {
+    type:'langue', icon:'📊', title:'Grammaire du Texte',
+    desc:'Cohérence textuelle, énonciation, connecteurs, progression thématique',
+    tags:['1ère Bac','2ème Bac','Discours'],
+    modal:{
+      title:'Fiche — Grammaire du Texte',
+      body:`<ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.9">
+        <li>La situation d'énonciation : énonciateur, destinataire, moment, lieu</li>
+        <li>Discours ancré vs récit coupé</li>
+        <li>Les connecteurs logiques et chronologiques</li>
+        <li>La progression thématique</li>
+        <li>Les procédés de reprise (anaphorisation)</li>
+        <li>Les modalisateurs et la subjectivité</li>
+      </ul>`
+    }
+  },
+  {
+    type:'oral', icon:'🎙', title:'La Prise de Parole',
+    desc:'Exposé, compte rendu, présentation orale, argumentation devant un public',
+    tags:['Tous niveaux','Communication','Autonomisation'],
+    modal:{
+      title:'Fiche — La Prise de Parole',
+      body:`<p style="line-height:1.75;margin-bottom:1rem">La prise de parole vise l'<strong>autonomisation de l'élève</strong> grâce à des tâches constructives et valorisantes visant le développement de compétences relatives à la communication.</p>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--bleu);margin-bottom:.5rem;letter-spacing:.1em;">COMPÉTENCES TRAVAILLÉES</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>S'exprimer d'une voix claire, intelligible et audible</li>
+        <li>Utiliser le niveau de langue approprié</li>
+        <li>Respecter le point de vue d'autrui</li>
+        <li>Présenter une communication orale construite</li>
+        <li>Utiliser le lexique approprié</li>
+      </ul>`
+    }
+  },
+  {
+    type:'oral', icon:'🎭', title:'Jeux de Rôle et Simulations',
+    desc:'Mise en situation réelle de communication — incarner des personnages, débattre, négocier',
+    tags:['Tous niveaux','Interaction','Théâtral'],
+    modal:{
+      title:'Fiche — Jeux de Rôle et Simulations',
+      body:`<p style="line-height:1.75;margin-bottom:1rem">Les jeux de rôle placent l'élève dans des <strong>situations réelles de communication</strong>. Ils développent la spontanéité, l'écoute active et la capacité à adapter son discours.</p>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--bleu);margin-bottom:.5rem;letter-spacing:.1em;">EXEMPLES D'ACTIVITÉS</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>Procès fictif (Claude Gueux, Antigone)</li>
+        <li>Débat contradictoire sur la peine de mort</li>
+        <li>Mise en scène d'une scène du Dernier Jour</li>
+        <li>Simulation d'entretien ou de réunion</li>
+        <li>Table ronde philosophique</li>
+      </ul>`
+    }
+  },
+  {
+    type:'oral', icon:'🔬', title:'Travaux Encadrés (TE)',
+    desc:'Recherche documentaire, élaboration de dossiers, synthèses — autonomie intellectuelle',
+    tags:['1ère Bac','2ème Bac','Interdisciplinaire'],
+    modal:{
+      title:'Fiche — Travaux Encadrés',
+      body:`<p style="line-height:1.75;margin-bottom:1rem">Les travaux encadrés permettent d'<strong>accéder progressivement à l'autonomie</strong>. À partir de thèmes transversaux, les élèves procèdent à la constitution méthodique de dossiers.</p>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--bleu);margin-bottom:.5rem;letter-spacing:.1em;">THÈMES POSSIBLES</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>Droits de l'homme et dignité humaine</li>
+        <li>La peine de mort dans le monde aujourd'hui</li>
+        <li>La littérature maghrébine francophone</li>
+        <li>Le mouvement des Lumières</li>
+        <li>Environnement et citoyenneté</li>
+      </ul>`
+    }
+  },
+  {
+    type:'ecrit', icon:'✍', title:'Le Résumé',
+    desc:'Réduire fidèlement un texte en reformulant sans trahir les idées de l\'auteur',
+    tags:['Tous niveaux','Fonctionnel','Méthode'],
+    modal:{
+      title:'Fiche — Le Résumé',
+      body:`<h4 style="font-family:var(--mono);font-size:.72rem;color:var(--rouge);margin-bottom:.5rem;letter-spacing:.1em;">RÈGLES FONDAMENTALES</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75;margin-bottom:1rem">
+        <li>Ne pas citer le texte (reformuler en ses propres mots)</li>
+        <li>Ne pas ajouter d'idées personnelles</li>
+        <li>Respecter l'ordre logique du texte source</li>
+        <li>Conserver le point de vue de l'auteur</li>
+        <li>Respecter le taux de réduction imposé (1/4 à 1/3)</li>
+      </ul>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--rouge);margin-bottom:.5rem;letter-spacing:.1em;">ÉTAPES</h4>
+      <ol style="padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>Lecture active + identification des idées principales</li>
+        <li>Dégager le plan du texte source</li>
+        <li>Rédiger en reformulant sans paraphrase</li>
+        <li>Compter les mots et ajuster</li>
+      </ol>`
+    }
+  },
+  {
+    type:'ecrit', icon:'📄', title:'L\'Essai Argumentatif',
+    desc:'Défendre une thèse sur une question littéraire ou d\'idées avec arguments et exemples',
+    tags:['1ère Bac','2ème Bac','Dissertation'],
+    modal:{
+      title:'Fiche — L\'Essai Argumentatif',
+      body:`<h4 style="font-family:var(--mono);font-size:.72rem;color:var(--rouge);margin-bottom:.5rem;letter-spacing:.1em;">STRUCTURE DE L'ESSAI</h4>
+      <ol style="padding-left:1.4rem;font-size:.9rem;line-height:1.85;margin-bottom:1rem">
+        <li><strong>Introduction :</strong> Accroche → Contextualisation → Problématique → Annonce du plan</li>
+        <li><strong>Partie I :</strong> Idée directrice + argument + exemple + analyse</li>
+        <li><strong>Transition</strong></li>
+        <li><strong>Partie II :</strong> Nuance ou contre-argument + exemple + analyse</li>
+        <li><strong>Transition (si 3 parties)</strong></li>
+        <li><strong>Partie III (optionnelle) :</strong> Synthèse ou dépassement</li>
+        <li><strong>Conclusion :</strong> Bilan + réponse à la problématique + ouverture</li>
+      </ol>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--rouge);margin-bottom:.5rem;letter-spacing:.1em;">CRITÈRES D'ÉVALUATION</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>Cohérence de la production (thèse, arguments, exemples)</li>
+        <li>Correction de la langue (syntaxe, vocabulaire, orthographe)</li>
+      </ul>`
+    }
+  },
+  {
+    type:'ecrit', icon:'📋', title:'L\'Écriture d\'Invention',
+    desc:'Réécriture, suite, changement de point de vue — créativité au service de la compréhension',
+    tags:['Tous niveaux','Créatif','Pastiche'],
+    modal:{
+      title:'Fiche — Écriture d\'Invention',
+      body:`<p style="line-height:1.75;margin-bottom:1rem">L'écriture d'invention est une production créative encadrée par des contraintes précises. Elle développe la maîtrise des procédés d'écriture par la pratique.</p>
+      <h4 style="font-family:var(--mono);font-size:.72rem;color:var(--rouge);margin-bottom:.5rem;letter-spacing:.1em;">TYPES D'ÉCRITURE D'INVENTION</h4>
+      <ul style="list-style:disc;padding-left:1.4rem;font-size:.9rem;line-height:1.75">
+        <li>Suite de texte (prolonger en respectant le style)</li>
+        <li>Réécriture (changer le narrateur, le genre, l'époque)</li>
+        <li>Dialogue inventé entre deux personnages</li>
+        <li>Pastiche (imiter le style d'un auteur)</li>
+        <li>Transposition générique (récit → théâtre, poème → prose)</li>
+        <li>Dénouement alternatif</li>
+      </ul>`
+    }
+  }
+];
+
+// ════════════════════════════════════════════════════════════
+// DATA — HORAIRES
+// ════════════════════════════════════════════════════════════
+const HORAIRES = [
+  {filiere:'Tronc Commun', opts:['Toutes filières'], h1:'4h', h2:'—', color:'#c07830'},
+  {filiere:'Lettres et Sciences Humaines', opts:['Option Lettres','Option Sciences Humaines'], h1:'5h / 5h', h2:'5h / 4h', color:'#8e44ad'},
+  {filiere:'Sciences Mathématiques', opts:['Option Math. A','Option Math. B'], h1:'4h', h2:'4h', color:'#1a3a6c'},
+  {filiere:'Sciences Expérimentales', opts:['Option SVT','Option PC','Option AGRO'], h1:'4h', h2:'4h', color:'#1a5c3a'},
+  {filiere:'Sciences et Technologies', opts:['Électricité','Mécanique'], h1:'4h', h2:'4h', color:'#c0392b'},
+  {filiere:'Arts Appliqués', opts:['Arts Appliqués'], h1:'4h', h2:'4h', color:'#8e44ad'},
+  {filiere:'Enseignement Originel', opts:['Sciences Juridiques','Langue Arabe'], h1:'4h', h2:'4h', color:'#c07830'},
+  {filiere:'Sciences Économiques', opts:['Comptabilité'], h1:'2h', h2:'2h', color:'#1a3a6c'},
+];
+
+// ════════════════════════════════════════════════════════════
+// STATE & NAVIGATION
+// ════════════════════════════════════════════════════════════
+let currentPage = 'home';
+
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.tb-btn').forEach(b => b.classList.remove('active'));
+  event?.target?.classList.add('active');
+  currentPage = page;
+  closeSidebar();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// SIDEBAR
+document.getElementById('menu-btn').addEventListener('click',() => document.getElementById('sidebar').classList.add('open'));
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); }
+
+// BACK TO TOP
+window.addEventListener('scroll',() => {
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 300);
+});
+
+// ════════════════════════════════════════════════════════════
+// COURS — Build
+// ════════════════════════════════════════════════════════════
+function buildCours() {
+  const nav = document.getElementById('cours-nav');
+  const content = document.getElementById('cours-content');
+  let navHtml = '';
+  let contentHtml = '';
+  let currentGroup = '';
+
+  COURS.forEach((c, i) => {
+    if (c.group !== currentGroup) {
+      navHtml += `<div class="cnp-group">${c.group}</div>`;
+      currentGroup = c.group;
+    }
+    navHtml += `<div class="cnp-item${i===0?' active':''}" onclick="showCours('${c.id}',this)">${c.title}</div>`;
+    contentHtml += `
+      <div class="cours-card${i===0?' active':''}" id="cc-${c.id}">
+        <div class="cc-header">
+          <div class="cc-eyebrow">${c.eyebrow}</div>
+          <div class="cc-title">${c.title}</div>
+          <div class="cc-meta">
+            ${c.badges.map(b=>`<span class="cc-badge" style="background:${b.c};color:${b.tc};border:1px solid ${b.tc}40">${b.t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="cc-body">${c.content}</div>
+      </div>`;
+  });
+
+  nav.innerHTML = navHtml;
+  content.innerHTML = contentHtml;
+}
+
+function showCours(id, el) {
+  document.querySelectorAll('.cours-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.cnp-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('cc-'+id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('cc-'+id).scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ════════════════════════════════════════════════════════════
+// PROGRESSION — Build
+// ════════════════════════════════════════════════════════════
+function buildProgression() {
+  const tabs = document.getElementById('prog-tabs');
+  const panels = document.getElementById('prog-panels');
+  let tabsHtml = '', panelsHtml = '';
+  let first = true;
+
+  Object.entries(PROGRESSIONS).forEach(([key, prog]) => {
+    tabsHtml += `<button class="prog-tab${first?' active':''}" onclick="switchProg('${key}',this)">${prog.label}</button>`;
+    panelsHtml += `<div class="prog-panel${first?' active':''}" id="prog-${key}">
+      <p style="font-size:.88rem;color:var(--gris);margin-bottom:1.5rem">${prog.desc}</p>
+      ${prog.modules.map((m,mi) => `
+        <div class="mod-card">
+          <div class="mod-header" onclick="toggleMod(this)">
+            <div class="mod-num" style="background:${m.color}">M${m.num}</div>
+            <div class="mod-info">
+              <div class="mod-title">${m.titre}</div>
+              <div class="mod-sub">📖 ${m.oeuvre}</div>
+            </div>
+            <div class="mod-toggle">›</div>
+          </div>
+          <div class="mod-body" id="mod-body-${key}-${mi}">
+            <div style="display:grid;grid-template-columns:60px 1fr 90px 90px 90px 90px;padding:.5rem 1.5rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;color:var(--gris);border-bottom:1px solid var(--creme);">
+              <span>N°</span><span>Séquence</span><span>Lecture</span><span>Langue</span><span>Oral/TE</span><span>Écrit</span>
+            </div>
+            ${m.seqs.map((s,si) => `
+              <div class="seq-row">
+                <span class="seq-num-badge" style="background:${m.color}18;color:${m.color};padding:.2rem .5rem;border-radius:3px;font-family:var(--mono);font-size:.68rem;">S.${si+1}</span>
+                <span class="seq-title-col">${s.titre}</span>
+                ${s.actes.map((a,ai) => {
+                  const types = ['lecture','langue','oral','ecrit'];
+                  const labels = ['📖','📝','🎙','✍'];
+                  return `<span class="seq-act-btn ${types[ai]}" title="${a}">${labels[ai]} ${a.substring(0,18)}${a.length>18?'…':''}</span>`;
+                }).join('')}
+              </div>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>`;
+    first = false;
+  });
+
+  tabs.innerHTML = tabsHtml;
+  panels.innerHTML = panelsHtml;
+}
+
+function switchProg(key, el) {
+  document.querySelectorAll('.prog-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.prog-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('prog-'+key).classList.add('active');
+  el.classList.add('active');
+}
+
+function toggleMod(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.mod-toggle');
+  const isOpen = body.classList.contains('open');
+  // close all
+  document.querySelectorAll('.mod-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.mod-toggle').forEach(t => t.textContent = '›');
+  if (!isOpen) { body.classList.add('open'); toggle.textContent = '∨'; }
+}
+
+// ════════════════════════════════════════════════════════════
+// FICHES D'ACTIVITÉS — Build
+// ════════════════════════════════════════════════════════════
+function buildFiches() {
+  const grid = document.getElementById('fiches-grid');
+  const colorMap = { lecture:'#1a3a6c', langue:'#c07830', oral:'#1a5c3a', ecrit:'#c0392b' };
+  grid.innerHTML = FICHES.map(f => `
+    <div class="fiche-card ${f.type}" onclick="openModal('${f.modal.title}','${escHtml(f.modal.body)}')">
+      <div class="fiche-icon">${f.icon}</div>
+      <div class="fiche-title">${f.title}</div>
+      <div class="fiche-desc">${f.desc}</div>
+      <div class="fiche-tags">
+        ${f.tags.map(t=>`<span class="fiche-tag" style="background:${colorMap[f.type]}18;color:${colorMap[f.type]};border:1px solid ${colorMap[f.type]}30">${t}</span>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function escHtml(str) { return str.replace(/'/g,"&#39;"); }
+
+// ════════════════════════════════════════════════════════════
+// ÉVALUATION — Build
+// ════════════════════════════════════════════════════════════
+function buildEvaluation() {
+  const c = document.getElementById('eval-content');
+  c.innerHTML = `
+    <div class="eval-grid">
+      <div class="eval-card">
+        <h3>🎯 Fonctions de l'évaluation</h3>
+        <ul style="list-style:none">
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem">✦ Identifier les écarts pour les actions de remédiation</li>
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem">✦ Aider les élèves à prendre conscience de leurs lacunes</li>
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem">✦ Adapter les apprentissages aux besoins réels</li>
+          <li style="padding:.4rem 0;font-size:.87rem">✦ Viser le transfert des compétences et la créativité</li>
+        </ul>
+      </div>
+      <div class="eval-card">
+        <h3>⏱ Types d'évaluation</h3>
+        <ul style="list-style:none">
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem"><strong>Diagnostique :</strong> en début d'année — profil de la classe</li>
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem"><strong>Formative :</strong> quotidienne — observations, tests rapides</li>
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem"><strong>Certificative :</strong> contrôles et devoirs périodiques</li>
+          <li style="padding:.4rem 0;font-size:.87rem"><strong>Auto-évaluation :</strong> l'élève mesure lui-même ses acquis</li>
+        </ul>
+      </div>
+      <div class="eval-card">
+        <h3>📄 Supports d'évaluation</h3>
+        <div class="eval-type-list">
+          <span class="eval-type-tag">Extrait d'œuvre intégrale</span>
+          <span class="eval-type-tag">Deux extraits comparés</span>
+          <span class="eval-type-tag">Même typologie, genres diff.</span>
+          <span class="eval-type-tag">Texte hors programme (même genre)</span>
+          <span class="eval-type-tag">Textes groupés (même thème)</span>
+          <span class="eval-type-tag">Texte didactique + extrait</span>
+          <span class="eval-type-tag">Texte poétique</span>
+        </div>
+      </div>
+      <div class="eval-card">
+        <h3>📊 Ressources mobilisées</h3>
+        <ul style="list-style:none">
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem"><strong>Savoirs :</strong> connaissances linguistiques et littéraires</li>
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem"><strong>Savoir-faire :</strong> techniques de lecture et d'écriture</li>
+          <li style="padding:.4rem 0;border-bottom:1px solid var(--creme);font-size:.87rem"><strong>Savoir-être :</strong> posture d'apprenant autonome</li>
+          <li style="padding:.4rem 0;font-size:.87rem"><strong>Savoir combiner :</strong> mobiliser en situation complexe</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="canevas">
+      <h3>📋 Canevas de l'Épreuve Normalisée (selon Orientations 2007)</h3>
+      <div class="canevas-row"><div class="canevas-num">1.</div><div class="canevas-text"><strong>Support(s) écrit(s) :</strong> extrait(s) de(s) l'œuvre(s) étudiée(s) — choisi(s) selon les objectifs d'apprentissage visés</div></div>
+      <div class="canevas-row"><div class="canevas-num">2.</div><div class="canevas-text"><strong>Compréhension et analyse :</strong> consignes portant sur l'ensemble des compétences ayant sous-tendu les apprentissages (l'évaluation de la dimension linguistique se fera de manière intégrée dans les questions)</div></div>
+      <div class="canevas-row"><div class="canevas-num">3.</div><div class="canevas-text"><strong>Production écrite :</strong> un sujet en rapport avec une ou plusieurs œuvres au programme — essai, commentaire, réécriture ou écriture d'invention selon le niveau et la filière</div></div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-box">
+        <h3>💡 Critères d'évaluation de la production écrite</h3>
+        <ul>
+          <li><strong>Cohérence (5 pts) :</strong> respect de la consigne, structure (intro/dév/conclu), pertinence des arguments, exemples tirés du texte</li>
+          <li><strong>Correction de la langue (5 pts) :</strong> syntaxe, vocabulaire, orthographe, ponctuation, mise en page</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>📝 L'évaluation et la remédiation</h3>
+        <ul>
+          <li>L'évaluation est un <strong>travail quotidien</strong> — observations, tests rapides, vérifications hors classe</li>
+          <li>Les élèves sont informés des critères <strong>avant</strong> chaque apprentissage</li>
+          <li>Les actions de remédiation et de consolidation suivent immédiatement l'évaluation</li>
+        </ul>
+      </div>
+    </div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// PROFIL DE SORTIE — Build
+// ════════════════════════════════════════════════════════════
+function buildProfil() {
+  const c = document.getElementById('profil-content');
+  c.innerHTML = `
+    <div class="profil-grid">
+      <div class="profil-domain" style="border-top:3px solid var(--bleu)">
+        <h3>🎙 Recevoir et produire de l'oral</h3>
+        ${[
+          'Écouter activement autrui','Comprendre les énoncés reçus','Prendre la parole',
+          'Participer à un échange en respectant les paramètres de la situation',
+          'Produire des énoncés en adéquation avec la situation',
+          'S\'exprimer d\'une voix claire, intelligible et audible',
+          'Utiliser le niveau de langue approprié',
+          'Respecter le point de vue d\'autrui',
+          'Présenter une communication orale construite',
+          'Utiliser le lexique approprié'
+        ].map(comp => `
+          <div class="profil-competence">
+            <div class="check" style="background:rgba(26,58,108,.15);border:1.5px solid var(--bleu)"></div>
+            <span style="font-size:.84rem">${comp}</span>
+          </div>`).join('')}
+      </div>
+      <div class="profil-domain" style="border-top:3px solid var(--rouge)">
+        <h3>✍ Recevoir et produire de l'écrit</h3>
+        ${[
+          'Orienter sa lecture selon la situation de communication',
+          'Reconnaître les différents genres d\'écrits',
+          'Reconnaître le fonctionnement des types de textes',
+          'Déterminer la visée de supports divers',
+          'Anticiper le contenu à partir d\'indices significatifs',
+          'Adapter sa stratégie de lecture au projet',
+          'Distinguer l\'explicite de l\'implicite',
+          'Rendre compte par un résumé ou une fiche de lecture',
+          'Prendre des notes, résumer, synthétiser',
+          'Exprimer une opinion personnelle justifiée',
+          'Utiliser connecteurs logiques et chronologiques',
+          'Produire des écrits créatifs et personnels'
+        ].map(comp => `
+          <div class="profil-competence">
+            <div class="check" style="background:rgba(192,57,43,.12);border:1.5px solid var(--rouge)"></div>
+            <span style="font-size:.84rem">${comp}</span>
+          </div>`).join('')}
+      </div>
+      <div class="profil-domain" style="border-top:3px solid var(--vert)">
+        <h3>🔬 Travailler en autonomie</h3>
+        ${[
+          'S\'approprier les outils de la méthodologie intellectuelle',
+          'Utiliser les codes des CDI, bibliothèques, Internet',
+          'Utiliser les ouvrages de référence (dictionnaires, cédéroms…)',
+          'Déterminer une problématique pour orienter sa recherche',
+          'Repérer les mots-clés pour organiser la recherche',
+          'Sélectionner les informations pertinentes',
+          'Classer et organiser les informations',
+          'Établir une bibliographie'
+        ].map(comp => `
+          <div class="profil-competence">
+            <div class="check" style="background:rgba(26,92,58,.12);border:1.5px solid var(--vert)"></div>
+            <span style="font-size:.84rem">${comp}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// HORAIRES — Build
+// ════════════════════════════════════════════════════════════
+function buildHoraires() {
+  const c = document.getElementById('horaires-content');
+  const hBadge = (h) => {
+    if (h==='—') return `<span style="color:var(--gris)">—</span>`;
+    const parts = h.split(' / ');
+    return parts.map(p => {
+      const cls = p==='5h'?'h5':p==='4h'?'h4':p==='2h'?'h2':'';
+      return `<span class="h-badge ${cls}">${p}</span>`;
+    }).join(' / ');
+  };
+
+  c.innerHTML = `
+    <div style="margin-bottom:1.5rem" class="info-box">
+      <h3>📋 Organisation pédagogique (Orientations 2007)</h3>
+      <p>L'enseignant élabore et organise son module en intégrant le soutien pédagogique, la régulation et le contrôle continu. Les horaires varient selon la filière et l'option — de 2h à 5h par semaine.</p>
+    </div>
+    <table class="horaire-table">
+      <thead>
+        <tr>
+          <th>Filière</th>
+          <th>Options</th>
+          <th>1ère Bac</th>
+          <th>2ème Bac</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${HORAIRES.map(h => `
+          <tr>
+            <td>
+              <span class="filiere" style="border-left:3px solid ${h.color};padding-left:.5rem">${h.filiere}</span>
+            </td>
+            <td>${h.opts.map(o=>`<span class="opt">${o}</span>`).join('<br>')}</td>
+            <td>${hBadge(h.h1)}</td>
+            <td>${hBadge(h.h2)}</td>
+          </tr>`).join('')}
+        <tr style="background:var(--creme)">
+          <td colspan="4" style="padding:.5rem 1rem;font-size:.78rem;color:var(--gris);font-family:var(--mono)">* Tronc Commun : 4h/semaine pour toutes filières</td>
+        </tr>
+      </tbody>
+    </table>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// MODAL
+// ════════════════════════════════════════════════════════════
+function openModal(title, bodyHtml) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHtml;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// SIDEBAR BUILD
+// ════════════════════════════════════════════════════════════
+function buildSidebar() {
+  const sb = document.getElementById('sb-content');
+  const pages = [
+    {ico:'🏠',label:'Accueil',page:'home'},
+    {ico:'📚',label:'Cours de Langue',page:'cours',sub:true},
+    {ico:'🗂',label:'Programmes',page:'progression'},
+    {ico:'🗃',label:'Fiches d\'Activités',page:'fiches'},
+    {ico:'📊',label:'Évaluation',page:'evaluation'},
+    {ico:'🎯',label:'Profil de Sortie',page:'profil'},
+    {ico:'🕐',label:'Horaires',page:'horaires'},
+  ];
+
+  let html = `<div class="sb-section">Navigation</div>`;
+  pages.forEach(p => {
+    html += `<div class="sb-link" onclick="nav('${p.page}')"><span class="ico">${p.ico}</span>${p.label}</div>`;
+  });
+
+  // Cours sub-links
+  html += `<div class="sb-section">Cours de Langue</div>`;
+  let group = '';
+  COURS.forEach(c => {
+    if (c.group !== group) {
+      html += `<div style="padding:.3rem 1.2rem;font-size:.65rem;color:var(--ocre);font-family:var(--mono);letter-spacing:.12em;">${c.group}</div>`;
+      group = c.group;
+    }
+    html += `<div class="sb-link" style="padding:.35rem 1.2rem .35rem 2rem;font-size:.8rem;" onclick="nav('cours');setTimeout(()=>document.querySelector('[onclick*=\\'${c.id}\\']')?.click(),300)">
+      <span class="ico">›</span>${c.title.substring(0,30)}…
+    </div>`;
+  });
+
+  sb.innerHTML = html;
+}
+
+// ════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  buildSidebar();
+  buildCours();
+  buildProgression();
+  buildFiches();
+  buildEvaluation();
+  buildProfil();
+  buildHoraires();
+});
+</script>
+</body>
+</html>
